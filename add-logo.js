@@ -1,13 +1,13 @@
-(()=> {
+(()=>{
  'use strict';
  const $=id=>document.getElementById(id);
- const OUTPUT=900;
+ const OUTPUT=3600;
  let qr=null,logo=null,canvas=null;
  function load(file){return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onerror=()=>reject(Error('Your browser could not read this image.'));
-  reader.onload=()=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('This file is not a supported image.'));im.src=reader.result};
-  reader.readAsDataURL(file);
+  const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(url);resolve(im)};
+  im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('This image could not be decoded. For best enlargement quality, use an SVG logo.'))};
+  im.src=url;
  })}
  function render(){
   const status=$('status'),download=$('download'),error=$('error');
@@ -22,8 +22,8 @@
   x.imageSmoothingEnabled=false;
   x.drawImage(qr,Math.round((OUTPUT-dw)/2),Math.round((OUTPUT-dh)/2),dw,dh);
   const qrSide=Math.min(dw,dh),logoSide=qrSide*Number($('logosize').value)/100;
-  const pad=logoSide*.14,scale=Math.min(logoSide/logo.width,logoSide/logo.height);
-  const lw=logo.width*scale,lh=logo.height*scale,cx=OUTPUT/2,cy=OUTPUT/2;
+  const pad=logoSide*.14,scale=Math.min(logoSide/logo.naturalWidth,logoSide/logo.naturalHeight);
+  const lw=logo.naturalWidth*scale,lh=logo.naturalHeight*scale,cx=OUTPUT/2,cy=OUTPUT/2;
   if($('backing').checked){
    const left=cx-logoSide/2-pad,top=cy-logoSide/2-pad,box=logoSide+pad*2,r=Math.max(5,logoSide*.07);
    x.fillStyle='#fff';x.beginPath();
@@ -33,7 +33,7 @@
   x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
   x.drawImage(logo,cx-lw/2,cy-lh/2,lw,lh);
   canvas=c;$('stage').replaceChildren(c);
-  status.textContent=OUTPUT+' × '+OUTPUT+' high-resolution preview';
+  status.textContent='3600 × 3600 PNG · SVG logo supported';
   download.disabled=false;
  }
  function pick(kind,input){
@@ -52,10 +52,12 @@
  backing.addEventListener('change',render);
  download.addEventListener('click',()=>{
   if(!canvas)return;
+  download.disabled=true;
   canvas.toBlob(blob=>{
+   download.disabled=false;
    if(!blob){$('error').textContent='Could not export the PNG. Please try again.';return}
    const url=URL.createObjectURL(blob),a=document.createElement('a');
-   a.download='qr-with-logo-900x900.png';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   a.download='qr-with-logo-3600x3600.png';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
   },'image/png');
  });
  $('status').textContent='JavaScript loaded — choose both images';
