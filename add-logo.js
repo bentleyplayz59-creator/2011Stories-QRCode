@@ -1,21 +1,48 @@
 (()=> {
+ 'use strict';
  const $=id=>document.getElementById(id);
+ const OUTPUT=900;
  let qr=null,logo=null,canvas=null;
- function load(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(Error('Browser could not read this file.'));reader.onload=()=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Selected file is not a supported image.'));im.src=reader.result};reader.readAsDataURL(file)})}
+ function load(file){return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=()=>reject(Error('Your browser could not read this image.'));
+  reader.onload=()=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('This file is not a supported image.'));im.src=reader.result};
+  reader.readAsDataURL(file);
+ })}
  function render(){
-  if(!qr||!logo){$('status').textContent=qr?'QR loaded — now choose your logo':logo?'Logo loaded — now choose your QR PNG':'JavaScript active — choose both images';$('download').disabled=true;return}
-  const w=qr.naturalWidth||qr.width,h=qr.naturalHeight||qr.height,c=document.createElement('canvas');c.width=w;c.height=h;
-  const x=c.getContext('2d');if(!x){$('error').textContent='Canvas is unavailable in this browser.';return}
-  x.drawImage(qr,0,0,w,h);
-  const side=Math.min(w,h)*Number($('logosize').value)/100,pad=side*.14,scale=Math.min(side/logo.width,side/logo.height),dw=logo.width*scale,dh=logo.height*scale,cx=w/2,cy=h/2;
-  if($('backing').checked){x.fillStyle='#fff';x.beginPath();const left=cx-side/2-pad,top=cy-side/2-pad,size=side+pad*2,r=Math.max(5,side*.07);if(x.roundRect)x.roundRect(left,top,size,size,r);else x.rect(left,top,size,size);x.fill()}
-  x.drawImage(logo,cx-dw/2,cy-dh/2,dw,dh);canvas=c;$('stage').replaceChildren(c);$('status').textContent=w+' × '+h+' preview';$('download').disabled=false;
+  const status=$('status'),download=$('download'),error=$('error');
+  error.textContent='';
+  if(!qr||!logo){status.textContent=qr?'QR loaded — choose your logo':logo?'Logo loaded — choose your QR PNG':'JavaScript loaded — choose both images';download.disabled=true;return}
+  const c=document.createElement('canvas');c.width=OUTPUT;c.height=OUTPUT;
+  const x=c.getContext('2d');
+  if(!x){error.textContent='Canvas is unavailable in this browser.';download.disabled=true;return}
+  x.fillStyle='#fff';x.fillRect(0,0,OUTPUT,OUTPUT);
+  const qw=qr.naturalWidth||qr.width,qh=qr.naturalHeight||qr.height;
+  const fit=Math.min(OUTPUT/qw,OUTPUT/qh),dw=Math.round(qw*fit),dh=Math.round(qh*fit);
+  x.imageSmoothingEnabled=false;
+  x.drawImage(qr,Math.round((OUTPUT-dw)/2),Math.round((OUTPUT-dh)/2),dw,dh);
+  const qrSide=Math.min(dw,dh),logoSide=qrSide*Number($('logosize').value)/100;
+  const pad=logoSide*.14,scale=Math.min(logoSide/logo.width,logoSide/logo.height);
+  const lw=logo.width*scale,lh=logo.height*scale,cx=OUTPUT/2,cy=OUTPUT/2;
+  if($('backing').checked){
+   const left=cx-logoSide/2-pad,top=cy-logoSide/2-pad,box=logoSide+pad*2,r=Math.max(5,logoSide*.07);
+   x.fillStyle='#fff';x.beginPath();
+   if(x.roundRect)x.roundRect(left,top,box,box,r);else x.rect(left,top,box,box);
+   x.fill();
+  }
+  x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+  x.drawImage(logo,cx-lw/2,cy-lh/2,lw,lh);
+  canvas=c;$('stage').replaceChildren(c);
+  status.textContent=OUTPUT+' × '+OUTPUT+' high-resolution preview';
+  download.disabled=false;
  }
  function pick(kind,input){
-  const f=input.files&&input.files[0];$('error').textContent='';
-  if(!f){$('status').textContent='No file selected';return}
-  $('status').textContent='Selected '+(kind==='qr'?'QR':'logo')+': '+f.name+' — loading…';
-  load(f).then(im=>{if(kind==='qr')qr=im;else logo=im;render()}).catch(err=>{$('status').textContent='Image loading failed';$('error').textContent=err.message;$('download').disabled=true});
+  const file=input.files&&input.files[0];$('error').textContent='';
+  if(!file){$('status').textContent='No file selected';return}
+  $('status').textContent='Loading '+(kind==='qr'?'QR code':'logo')+'…';
+  load(file).then(im=>{if(kind==='qr')qr=im;else logo=im;render()}).catch(err=>{
+   $('status').textContent='Image loading failed';$('error').textContent=err.message;$('download').disabled=true;
+  });
  }
  const qrInput=$('qrfile'),logoInput=$('logofile'),size=$('logosize'),backing=$('backing'),download=$('download');
  if(!qrInput||!logoInput||!size||!backing||!download){$('status').textContent='Script loaded, but page controls are missing';return}
@@ -23,6 +50,13 @@
  logoInput.addEventListener('change',()=>pick('logo',logoInput));
  size.addEventListener('input',()=>{$('sizeval').textContent=size.value+'%';render()});
  backing.addEventListener('change',render);
- download.addEventListener('click',()=>{if(!canvas)return;const a=document.createElement('a');a.download='qr-with-logo.png';a.href=canvas.toDataURL('image/png');a.click()});
+ download.addEventListener('click',()=>{
+  if(!canvas)return;
+  canvas.toBlob(blob=>{
+   if(!blob){$('error').textContent='Could not export the PNG. Please try again.';return}
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.download='qr-with-logo-900x900.png';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  },'image/png');
+ });
  $('status').textContent='JavaScript loaded — choose both images';
 })();
