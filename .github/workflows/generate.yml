@@ -1,0 +1,38 @@
+name: Generate 2011Stories QR Code
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: Build branded QR code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Generate QR code
+        run: python generate_qr.py
+
+      - name: Upload QR code artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 2011stories-qr-code
+          path: qr-code.png
+          if-no-files-found: error
+          retention-days: 90
