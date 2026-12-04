@@ -1,0 +1,45 @@
+name: Build local Tailwind CSS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "shapes.html"
+      - "tailwind.input.css"
+      - "tailwind.config.js"
+      - ".github/workflows/build-tailwind.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-css:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Compile Tailwind into a local stylesheet
+        run: |
+          npx --yes tailwindcss@3.4.17 -i ./tailwind.input.css -o ./tailwind.css --minify
+
+      - name: Commit generated stylesheet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tailwind.css
+          if git diff --cached --quiet; then
+            echo "Generated CSS is already current."
+          else
+            git commit -m "Build local Tailwind stylesheet"
+            git push origin main
+          fi
