@@ -1,38 +1,1137 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101820"><meta name="description" content="Create festive shaped QR codes with 18 illustrated Christmas designs, live previews, custom colors and high-resolution downloads."><meta property="og:title" content="Festive Shaped QR Studio"><meta property="og:description" content="Create and download colorful Christmas-shaped QR codes."><title>Festive Shaped QR Studio | 2011Stories</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><style>
-:root{color-scheme:dark;--bg:#0b1019;--panel:#141e2d;--line:#344257;--muted:#aab8c9;--accent:#82e0c2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#20374b,transparent 48%),var(--bg);color:#f3f6fb;font:15px Inter,system-ui,sans-serif}.wrap{max-width:1180px;margin:auto;padding:20px 16px 40px}.top,.nav,.row,.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:19px;font-weight:800}.nav a{color:#c4d0df;text-decoration:none;border:1px solid var(--line);border-radius:24px;padding:8px 13px}.hero{text-align:center;max-width:760px;margin:25px auto}.tag{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,6vw,50px);margin:12px 0}.hero p,.hint{color:var(--muted);line-height:1.55}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:18px;align-items:start}.card{background:var(--panel);border:1px solid #2c3a50;border-radius:18px;padding:20px;min-width:0}.card h2{font-size:17px;margin:0 0 16px}.row{display:grid;grid-template-columns:1fr 1fr}.field{margin-bottom:14px;min-width:0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;min-width:0;padding:12px;background:#0d1521;border:1px solid #3a4a61;border-radius:10px;color:white;font:inherit}.field input[type=color]{height:44px;padding:4px}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.shape{min-height:82px;background:#0d1521;border:1px solid var(--line);border-radius:12px;color:white;cursor:pointer;padding:8px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.shape.selected{border:2px solid var(--accent);background:#18302e}.shape b{font-size:25px;font-weight:400}.shape small{font-size:10px;color:var(--muted)}.preview{background:#f7f8fa;border-radius:14px;padding:10px;display:grid;place-items:center;overflow:hidden}.preview canvas{width:min(100%,520px);height:auto;aspect-ratio:1;image-rendering:pixelated}.status{color:var(--accent);font-size:12px;margin-top:12px;min-height:20px}.error{color:#ff9b9b;font-size:12px;min-height:18px}.hint{font-size:12px}.btn{border:0;border-radius:10px;padding:12px;background:#253449;color:white;font-weight:800;font:inherit;cursor:pointer;width:100%}.primary{background:var(--accent);color:#10221d}.btn:disabled{opacity:.4}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.footer{text-align:center;color:#65748a;font-size:11px;margin:28px 0}@media(max-width:850px){.layout{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:520px){.wrap{padding:14px 11px}.card{padding:15px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.actions{grid-template-columns:1fr}.nav a{font-size:12px}}
-</style></head><body><main class="wrap"><header class="top"><div class="brand">2011Stories <span style="color:var(--accent)">QR Studio</span></div><nav class="nav"><a href="/">Home</a><a href="/shapes-classic.html">1,000+ classic shapes</a><a href="/generator.html">Classic generator</a></nav></header><section class="hero"><div class="tag">Festive shape collection</div><h1>Christmas QR codes, with real shapes.</h1><p>Choose an illustrated silhouette, enter a destination and customize colors. The QR preview updates automatically.</p></section><div class="layout"><section class="card"><h2>1. Choose a festive design</h2><div class="row"><div class="field"><label for="category">Category</label><select id="category"><option value="all">All festive designs</option><option value="trees">Trees & greenery</option><option value="decor">Decorations & gifts</option><option value="characters">Winter characters</option><option value="objects">Festive objects</option></select></div><div class="field"><label for="subcategory">Subcategory</label><select id="subcategory"><option value="all">All subcategories</option></select></div></div><div class="field"><label for="shapeSelect">Selected shape</label><select id="shapeSelect"></select></div><div class="head"><b id="count">18 designs</b><span class="hint">Tap a design to preview it</span></div><div class="gallery" id="gallery"></div><hr style="border:0;border-top:1px solid #344257;margin:20px 0"><h2>2. Customize your QR code</h2><div class="field"><label for="url">Destination URL</label><input id="url" type="url" value="https://www.2011stories.com" autocomplete="url"></div><div class="row"><div class="field"><label for="dark">QR color</label><input id="dark" type="color" value="#191919"></div><div class="field"><label for="light">Background</label><input id="light" type="color" value="#ffffff"></div></div><div class="row"><div class="field"><label for="mono">Monochrome</label><select id="mono"><option value="no">Off — original colors</option><option value="yes">On — gray silhouette</option></select></div><div class="field"><label for="density">Decorative detail <span id="densityValue">95%</span></label><input id="density" type="range" min="40" max="100" value="95"></div></div><p class="hint">Error correction H. A clear margin around QR modules is preserved. Test-scan before printing.</p></section><aside class="card"><h2>3. Live preview & downloads</h2><div class="preview"><canvas id="qrCanvas" width="1024" height="1024"></canvas></div><div class="status" id="status" aria-live="polite">Preparing preview…</div><div class="error" id="error" role="alert"></div><p class="hint" id="meta">1024 × 1024 px · ECC-H</p><div class="actions"><button class="btn primary" id="png" disabled>Download PNG</button><button class="btn" id="svg" disabled>Download SVG</button><button class="btn" id="all" style="grid-column:1/-1">Download all 18 designs (ZIP)</button></div><p class="hint">Files are generated locally in your browser.</p></aside></div><footer class="footer">2011Stories QR Studio · No watermark · High-resolution output</footer></main>
-<script>
-(()=>{const $=id=>document.getElementById(id),N=1024,K={w:"#fff",r:"#c81e23",g:"#1e8232",br:"#6e461e",gold:"#e6a500",blue:"#1e64d2",snow:"#96bee1",black:"#1e1e1e",orange:"#ff8200",tan:"#a56e3c",dark:"#553214",yellow:"#f0b91e",ginger:"#af6932",pink:"#f096af",skin:"#f5c39b",nose:"#e16e69"};
-const defs=[["tree","🎄","Christmas tree","trees","Trees"],["candycane","🍬","Candy cane","decor","Sweets"],["santahat","🎅","Santa hat","decor","Wearables"],["sleigh","🛷","Sleigh","objects","Vehicles"],["gift","🎁","Gift box","decor","Gifts"],["snowman","⛄","Snowman","characters","Snow & ice"],["ornament","🔴","Bauble","decor","Decorations"],["wreath","🌿","Wreath","trees","Trees"],["reindeer","🦌","Reindeer","characters","Animals"],["stocking","🧦","Stocking","decor","Wearables"],["bell","🔔","Jingle bell","decor","Decorations"],["star","⭐","Star","decor","Decorations"],["gingerbread","🍪","Gingerbread","characters","Sweets"],["candle","🕯️","Candle","objects","Decorations"],["mug","☕","Cocoa mug","objects","Sweets"],["mitten","🧤","Mitten","objects","Wearables"],["santa","🎅","Santa","characters","People"],["maple","🍁","Maple leaf","trees","Leaves"]].map(([id,emoji,name,category,sub])=>({id,emoji,name,category,sub}));
-const ctx=$("qrCanvas").getContext("2d",{willReadFrequently:true});let chosen="tree",timer,last=null,lastSvg="";
-function p(c,a,col){c.beginPath();c.moveTo(...a[0]);a.slice(1).forEach(v=>c.lineTo(...v));c.closePath();c.fillStyle=col;c.fill()}function e(c,x,y,w,h,col){c.beginPath();c.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,7);c.fillStyle=col;c.fill()}function r(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}function rr(c,x,y,w,h,rad,col){c.beginPath();c.roundRect(x,y,w,h,rad);c.fillStyle=col;c.fill()}function l(c,a,col,w){c.beginPath();c.moveTo(...a[0]);a.slice(1).forEach(v=>c.lineTo(...v));c.strokeStyle=col;c.lineWidth=w;c.lineCap=c.lineJoin="round";c.stroke()}function star(cx,cy,R,s){return Array.from({length:10},(_,i)=>{let a=-Math.PI/2+i*Math.PI/5,z=i%2?s:R;return[cx+Math.cos(a)*z,cy+Math.sin(a)*z]})}
-function paint(c,id){c.save();switch(id){
-case"tree":p(c,[[512,80],[625,290],[580,290],[735,485],[675,485],[835,720],[565,720],[565,900],[459,900],[459,720],[189,720],[349,485],[289,485],[444,290],[399,290]],K.g);r(c,465,700,94,205,K.br);p(c,star(512,90,58,25),K.gold);[[430,260,K.gold],[560,330,K.blue],[360,480,K.gold],[650,540,K.blue],[430,620,K.blue],[590,650,K.gold]].forEach(([x,y,z])=>e(c,x-18,y-18,36,36,z));break;
-case"candycane":c.beginPath();c.arc(430,420,280,Math.PI,0);c.lineWidth=190;c.strokeStyle=K.r;c.stroke();c.beginPath();c.arc(430,420,280,Math.PI,0);c.lineWidth=65;c.strokeStyle=K.w;c.stroke();rr(c,525,420,190,500,85,K.r);for(let y=450;y<930;y+=110)l(c,[[530,y],[720,y-110]],K.w,34);break;
-case"santahat":p(c,[[200,750],[830,750],[760,530],[690,350],[590,200],[510,250],[380,400],[260,600]],K.r);rr(c,180,735,670,145,55,K.snow);e(c,570,90,160,160,K.snow);break;
-case"sleigh":e(c,170,260,220,180,K.br);r(c,420,330,120,110,K.blue);r(c,565,355,90,80,K.g);l(c,[[250,730],[250,850],[700,850],[780,820],[910,740]],K.gold,30);p(c,[[180,720],[145,500],[205,380],[300,410],[530,430],[710,420],[870,290],[910,470],[830,690],[730,755],[300,770]],K.r);break;
-case"gift":r(c,200,380,624,520,K.r);r(c,160,300,704,100,K.g);r(c,470,300,84,600,K.gold);e(c,330,150,180,170,K.gold);e(c,514,150,180,170,K.gold);e(c,465,230,95,95,K.gold);break;
-case"snowman":e(c,280,520,464,450,K.snow);e(c,385,320,254,260,K.snow);e(c,415,130,194,210,K.snow);r(c,375,130,275,30,K.black);r(c,425,35,175,115,K.black);r(c,425,115,175,28,K.r);p(c,[[510,235],[630,260],[510,285]],K.orange);[465,555].forEach(x=>e(c,x,215,20,20,K.black));rr(c,390,340,245,48,18,K.r);r(c,590,365,45,125,K.r);[425,470,515].forEach(y=>e(c,500,y,24,24,K.black));break;
-case"ornament":e(c,172,235,680,680,K.r);r(c,447,175,130,80,K.gold);c.beginPath();c.ellipse(512,125,35,48,0,0,7);c.strokeStyle=K.gold;c.lineWidth=14;c.stroke();break;
-case"wreath":e(c,95,90,834,834,K.g);c.globalCompositeOperation="destination-out";e(c,315,310,394,394,"#000");c.globalCompositeOperation="source-over";for(let i=0;i<12;i++){let a=i*Math.PI/6;e(c,492+320*Math.cos(a),480+320*Math.sin(a),40,40,K.r)}p(c,[[512,870],[365,800],[370,965]],K.gold);p(c,[[512,870],[659,800],[654,965]],K.gold);break;
-case"reindeer":l(c,[[380,390],[320,230],[285,95]],K.dark,32);l(c,[[320,230],[230,180],[195,100]],K.dark,25);l(c,[[644,390],[704,230],[739,95]],K.dark,32);l(c,[[704,230],[794,180],[829,100]],K.dark,25);e(c,210,350,135,135,K.tan);e(c,679,350,135,135,K.tan);e(c,225,380,95,95,K.nose);e(c,704,380,95,95,K.nose);e(c,260,350,504,560,K.tan);e(c,425,805,175,100,K.skin);e(c,480,790,65,65,K.r);break;
-case"stocking":p(c,[[300,180],[690,180],[690,610],[790,630],[900,720],[915,820],[850,910],[330,910],[270,850],[300,760]],K.r);rr(c,260,120,470,150,40,K.snow);p(c,[[330,910],[270,850],[300,760],[405,770],[430,900]],K.g);break;
-case"bell":p(c,[[512,110],[330,145],[270,390],[250,650],[145,790],[879,790],[774,650],[754,390],[694,145]],K.yellow);rr(c,130,770,764,95,35,K.gold);e(c,460,835,105,105,K.dark);p(c,[[512,110],[400,35],[400,170]],K.r);p(c,[[512,110],[624,35],[624,170]],K.r);break;
-case"star":p(c,star(512,520,470,235),K.yellow);break;
-case"gingerbread":l(c,[[360,400],[200,300]],K.ginger,120);l(c,[[664,400],[824,300]],K.ginger,120);l(c,[[440,700],[350,880]],K.ginger,130);l(c,[[584,700],[674,880]],K.ginger,130);rr(c,320,300,384,460,90,K.ginger);e(c,392,70,240,240,K.ginger);[462,562].forEach(x=>e(c,x,160,30,30,K.black));e(c,195,270,55,55,K.r);e(c,775,270,55,55,K.r);break;
-case"candle":rr(c,335,330,354,570,30,K.r);e(c,335,300,354,70,K.r);l(c,[[512,335],[512,280]],K.black,10);p(c,[[512,60],[430,180],[512,285],[594,180]],K.orange);p(c,[[512,145],[480,235],[512,270],[544,235]],K.yellow);break;
-case"mug":c.beginPath();c.ellipse(765,580,90,150,0,0,7);c.strokeStyle=K.snow;c.lineWidth=55;c.stroke();rr(c,250,330,450,550,65,K.r);e(c,250,295,450,80,K.dark);[330,450,570].forEach(x=>e(c,x,205,100,90,K.pink));r(c,250,745,450,45,K.g);break;
-case"mitten":e(c,180,470,190,250,K.r);rr(c,300,150,420,730,190,K.r);rr(c,280,790,460,160,45,K.snow);r(c,300,780,420,30,K.g);break;
-case"santa":p(c,[[290,360],[734,360],[720,250],[660,160],[580,100],[500,100],[400,150],[330,250]],K.r);e(c,650,55,120,120,K.snow);e(c,360,380,304,260,K.skin);rr(c,270,320,484,100,48,K.snow);e(c,290,500,444,475,K.snow);e(c,385,540,135,100,K.snow);e(c,504,540,135,100,K.snow);e(c,482,505,60,60,K.nose);break;
-case"maple":p(c,[[512,135],[548,212],[562,252],[652,228],[628,300],[640,325],[618,425],[650,415],[705,357],[730,398],[848,383],[822,468],[855,520],[690,640],[698,732],[560,712],[528,715],[528,888],[497,888],[500,715],[465,712],[330,732],[336,640],[165,520],[200,468],[177,382],[293,398],[308,350],[388,430],[375,238],[445,265],[470,228]],K.r);break;
-}c.restore()}
-function random(seed){let h=2166136261;for(let i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)}return()=>{h+=0x6D2B79F5;let t=Math.imul(h^(h>>>15),1|h);t^=t+Math.imul(t^(t>>>7),61|t);return((t^(t>>>14))>>>0)/4294967296}}
-function qr(text){for(let v=1;v<=40;v++)try{let q=qrcode(v,"H");q.addData(text);q.make();let n=q.getModuleCount();return{v,n,m:Array.from({length:n},(_,y)=>Array.from({length:n},(_,x)=>q.isDark(y,x)))}}catch(e){}throw Error("URL is too long for a QR code.")}
-function render(id,url){let q=qr(url),cell=Math.max(3,Math.min(8,Math.floor(330/(q.n+2)))),cy=id==="snowman"?740:id==="stocking"?440:id==="sleigh"?592:id==="candycane"?660:565,left=Math.round(512-q.n*cell/2),top=Math.round(cy-q.n*cell/2),margin=3*cell,art=document.createElement("canvas");art.width=art.height=N;let a=art.getContext("2d",{willReadFrequently:true});paint(a,id);let pix=a.getImageData(0,0,N,N).data,out=document.createElement("canvas");out.width=out.height=N;let o=out.getContext("2d");o.fillStyle=$("light").value;o.fillRect(0,0,N,N);let rand=random(url+id),density=+$("density").value/100,mono=$("mono").value==="yes";for(let y=0;y<N;y+=5)for(let x=0;x<N;x+=5){if(x<left+q.n*cell+margin&&x+5>left-margin&&y<top+q.n*cell+margin&&y+5>top-margin)continue;let k=(Math.min(1023,y+2)*N+Math.min(1023,x+2))*4;if(pix[k+3]>10&&rand()<density){o.fillStyle=mono?"#808080":`rgb(${pix[k]},${pix[k+1]},${pix[k+2]})`;o.fillRect(x,y,5,5)}}o.fillStyle=$("dark").value;for(let y=0;y<q.n;y++)for(let x=0;x<q.n;x++)if(q.m[y][x])o.fillRect(left+x*cell,top+y*cell,cell,cell);return{canvas:out,q}}
-function filtered(){return defs.filter(d=>($("category").value==="all"||d.category===$("category").value)&&($("subcategory").value==="all"||d.sub===$("subcategory").value))}
-function subs(){let cat=$("category").value,s=$("subcategory"),old=s.value,values=[...new Set(defs.filter(d=>cat==="all"||d.category===cat).map(d=>d.sub))].sort();s.innerHTML="";s.add(new Option("All subcategories","all"));values.forEach(x=>s.add(new Option(x,x)));s.value=values.includes(old)?old:"all"}
-function gallery(){let list=filtered();$("count").textContent=list.length+" designs";$("gallery").replaceChildren();$("shapeSelect").replaceChildren();list.forEach(d=>{ $("shapeSelect").add(new Option(d.emoji+" "+d.name,d.id));let b=document.createElement("button");b.type="button";b.className="shape"+(d.id===chosen?" selected":"");b.innerHTML="<b></b><small></small>";b.querySelector("b").textContent=d.emoji;b.querySelector("small").textContent=d.name;b.onclick=()=>choose(d.id);$("gallery").append(b)});if(!list.some(d=>d.id===chosen)&&list.length)chosen=list[0].id;$("shapeSelect").value=chosen}
-function choose(id){chosen=id;gallery();schedule()}function schedule(){clearTimeout(timer);timer=setTimeout(make,120)}function make(){try{let raw=$("url").value.trim();if(!raw)throw Error("Enter a destination URL.");let u=new URL(raw);if(!["http:","https:"].includes(u.protocol))throw Error("Use a valid HTTP or HTTPS URL.");let v=render(chosen,u.href);ctx.clearRect(0,0,N,N);ctx.drawImage(v.canvas,0,0);last=v;lastSvg='<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><image width="1024" height="1024" href="'+v.canvas.toDataURL("image/png")+'"/></svg>';$("png").disabled=$("svg").disabled=false;$("error").textContent="";$("status").textContent="Live preview ready · "+defs.find(d=>d.id===chosen).name;$("meta").textContent="1024 × 1024 px · QR version "+v.q.v+" · "+v.q.n+" × "+v.q.n+" modules · ECC-H"}catch(e){$("error").textContent=e.message;$("status").textContent="Preview not available";$("png").disabled=$("svg").disabled=true}}
-function save(blob,name){let u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
-$("category").onchange=()=>{subs();gallery();schedule()};$("subcategory").onchange=()=>{gallery();schedule()};$("shapeSelect").onchange=x=>choose(x.target.value);["url","dark","light","mono","density"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="density")$("densityValue").textContent=$("density").value+"%";schedule()}));$("png").onclick=()=>last&&last.canvas.toBlob(b=>save(b,"2011stories-"+chosen+"-qr.png"));$("svg").onclick=()=>lastSvg&&save(new Blob([lastSvg],{type:"image/svg+xml"}),"2011stories-"+chosen+"-qr.svg");$("all").onclick=async()=>{let b=$("all");if(!window.JSZip){$("error").textContent="ZIP library unavailable; reload and retry.";return}b.disabled=true;b.textContent="Building ZIP…";try{let z=new JSZip(),u=$("url").value.trim();for(let d of defs){let v=render(d.id,u),blob=await new Promise(resolve=>v.canvas.toBlob(resolve,"image/png"));z.file(d.id+"_qr.png",blob)}save(await z.generateAsync({type:"blob"}),"2011stories-christmas-qr-codes.zip");$("status").textContent="All 18 designs exported"}catch(e){$("error").textContent=e.message}finally{b.disabled=false;b.textContent="Download all 18 designs (ZIP)"}};subs();gallery();make()})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">    
+<head>    
+  <meta charset="UTF-8" />    
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />    
+  <title>Festive Shaped QR Code Generator</title>    
+  <!-- Tailwind CSS -->    
+  <script src="https://cdn.tailwindcss.com"></script>    
+  <!-- Google Font: Inter -->    
+  <link rel="preconnect" href="https://fonts.googleapis.com" />    
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />    
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />    
+  <!-- QR Code Generator Library (Version-aware, supports Error Correction M & exact matrix) -->    
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>    
+  <!-- JSZip for optional batch download of all shapes -->    
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>    
+  <style>    
+    body {    
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;    
+    }    
+    /* Crisp pixel rendering for the 1024x1024 QR canvas */    
+    canvas#qrCanvas {    
+      image-rendering: pixelated;    
+      image-rendering: crisp-edges;    
+    }    
+    /* Custom subtle scrollbar for shape menu */    
+    .shape-scroll::-webkit-scrollbar {    
+      width: 6px;    
+      height: 6px;    
+    }    
+    .shape-scroll::-webkit-scrollbar-track {    
+      background: transparent;    
+    }    
+    .shape-scroll::-webkit-scrollbar-thumb {    
+      background: rgba(148, 163, 184, 0.4);    
+      border-radius: 9999px;    
+    }    
+  </style>    
+</head>    
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col selection:bg-red-600 selection:text-white">    <!-- Startup Modal Prompt -->    <div id="startupModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4 transition-opacity duration-200">    
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 border border-slate-200 transform transition-all">    
+      <div class="flex items-center gap-3 mb-4">    
+        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-2xl shadow-inner border border-red-100">    
+          🎄    
+        </div>    
+        <div>    
+          <h2 class="text-xl font-bold text-slate-900">Shaped QR Generator</h2>    
+          <p class="text-xs text-slate-500 font-medium">18 Festive & Classic Vector-Art Shapes</p>    
+        </div>    
+      </div>  <label for="modalUrlInput" class="block text-sm font-semibold text-slate-700 mb-2">    
+    Please enter the URL that you want to make the QR code for:    
+  </label>    
+  <form id="modalUrlForm" class="space-y-4">    
+    <input    
+      id="modalUrlInput"    
+      type="text"    
+      value="https://www.2011stories.com"    
+      placeholder="https://your-link.com"    
+      required    
+      autocomplete="url"    
+      class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 text-base shadow-sm"    
+    />    
+    <div class="flex items-center justify-between gap-3 pt-1">    
+      <span class="text-xs text-slate-500">Press <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-700 font-mono">Enter</kbd> to generate</span>    
+      <button    
+        type="submit"    
+        class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-semibold text-sm shadow-md shadow-red-600/20 transition cursor-pointer"    
+      >    
+        Generate QR Code    
+      </button>    
+    </div>    
+  </form>    
+</div>    </div>    <!-- Top Header & URL Control Bar -->    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">    
+      <!-- Brand -->    
+      <div class="flex items-center justify-between">    
+        <div class="flex items-center gap-2.5">    
+          <span class="text-2xl" aria-hidden="true">🎅</span>    
+          <div>    
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">Shaped QR Studio</h1>    
+            <p class="text-[11px] text-slate-500 hidden sm:block">1024×1024 High-Contrast Scannable Art</p>    
+          </div>    
+        </div>    
+        <!-- Mobile Download Quick Button -->    
+        <button    
+          id="mobileDownloadBtn"    
+          type="button"    
+          class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm"    
+        >    
+          <span>Download PNG</span>    
+        </button>    
+      </div>  <!-- URL Input + Mono Toggle -->    
+  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 md:max-w-2xl">    
+    <form id="headerUrlForm" class="flex flex-1 items-center gap-2">    
+      <div class="relative flex-1">    
+        <input    
+          id="headerUrlInput"    
+          type="text"    
+          value="https://www.2011stories.com"    
+          placeholder="Enter URL and press Enter..."    
+          aria-label="Target URL for QR Code"    
+          class="w-full pl-3.5 pr-20 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition"    
+        />    
+        <button    
+          type="submit"    
+          class="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition cursor-pointer"    
+        >    
+          Update    
+        </button>    
+      </div>    
+    </form>    <!-- Monochrome (--mono) Switch -->    
+<label class="inline-flex items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none transition">    
+  <span class="text-xs font-semibold text-slate-700">--mono (Gray)</span>    
+  <input id="monoToggle" type="checkbox" class="sr-only peer" />    
+  <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-slate-800"></div>    
+</label>
+
+  </div>    
+</div>    </header>    <!-- Main Content Layout -->    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">  <!-- Left Column: Shape Selector Menu -->    
+<section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col">    
+  <div class="flex items-center justify-between mb-3">    
+    <div>    
+      <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Choose Shape (18)</h2>    
+      <p class="text-xs text-slate-500">Click any shape to generate immediately</p>    
+    </div>    
+    <select    
+      id="shapeDropdown"    
+      aria-label="Select Shape Dropdown"    
+      class="text-xs font-medium bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500 cursor-pointer"    
+    ></select>    
+  </div>      <!-- Visual Shape Grid -->      <div    
+    id="shapeGrid"    
+    class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2.5 max-h-[540px] overflow-y-auto shape-scroll pr-1"    
+  ></div>    
+</section>    <!-- Right Column: Live 1024x1024 Preview & Download Controls -->    <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 flex flex-col items-center">    
+  <!-- Status / Metadata Bar -->    
+  <div class="w-full flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">    
+    <div class="flex items-center gap-2">    
+      <span id="activeShapeBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200 capitalize">    
+        🎄 tree    
+      </span>    
+      <span id="qrMetaInfo" class="text-xs font-mono text-slate-500">    
+        QR version 3, 29×29 modules    
+      </span>    
+    </div>    
+    <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">    
+      1024 × 1024 px • ECC-M    
+    </span>    
+  </div>      <!-- Canvas Frame -->      <div class="relative w-full max-w-[520px] aspect-square bg-white rounded-2xl border-2 border-slate-200 shadow-inner p-2 sm:p-3 flex items-center justify-center overflow-hidden">    
+    <canvas    
+      id="qrCanvas"    
+      width="1024"    
+      height="1024"    
+      class="w-full h-full object-contain rounded-xl bg-white"    
+    ></canvas>    
+  </div>      <!-- Active URL Readout -->      <p id="activeUrlDisplay" class="mt-3 text-xs text-slate-500 truncate max-w-full px-2 font-mono">    
+    https://www.2011stories.com    
+  </p>      <!-- Action Buttons -->      <div class="w-full max-w-[520px] mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">    
+    <button    
+      id="downloadBtn"    
+      type="button"    
+      class="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 transition cursor-pointer"    
+    >    
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">    
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />    
+      </svg>    
+      <span id="downloadBtnText">Download tree_qr.png</span>    
+    </button>    <button    
+  id="downloadAllBtn"    
+  type="button"    
+  class="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white font-semibold text-sm shadow-sm transition cursor-pointer"    
+>    
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">    
+    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />    
+  </svg>    
+  <span id="downloadAllBtnText">Download All 17 Christmas (ZIP)</span>    
+</button>
+
+  </div>    
+</section>    </main>    <!-- Toast Notification Banner (Replaces alert()) -->    <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700">    
+    Saved!    
+  </div>    <script>    
+    /**    
+     * Exact Port of make_shape_qr.py    
+     * Constants, Colors, Geometry Primitives, 18 Shape Painters,    
+     * Seeded PRNG Noise Filler, and Scannable QR Placement.    
+     */    
+    const SIZE = 1024;    
+    const WHITE = [255, 255, 255];    
+    const QR_COLOR = [25, 25, 25];    
+    const MONO = [128, 128, 128];    // Exact RGB Colors from Python    
+const RED       = [200, 30, 35];    
+const GREEN     = [30, 130, 50];    
+const BROWN     = [110, 70, 30];    
+const GOLD      = [230, 165, 0];    
+const BLUE      = [30, 100, 210];    
+const SNOW      = [150, 190, 225];    
+const BLACK     = [30, 30, 30];    
+const ORANGE    = [255, 130, 0];    
+const TAN       = [165, 110, 60];    
+const DARKBROWN = [85, 50, 20];    
+const YELLOW    = [240, 185, 30];    
+const GINGER    = [175, 105, 50];    
+const PINK      = [240, 150, 175];    
+const SKIN      = [245, 195, 155];    
+const NOSE      = [225, 110, 105];    
+
+// SOLID = {BLACK, ORANGE, GOLD, BLUE}    
+const SOLID_KEYS = new Set([    
+  BLACK.join(","),    
+  ORANGE.join(","),    
+  GOLD.join(","),    
+  BLUE.join(",")    
+]);    
+
+function rgb(c) {    
+  return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;    
+}    
+
+function rad(deg) {    
+  return (deg * Math.PI) / 180;    
+}    
+
+/**    
+ * Deterministic Seeded PRNG (mulberry32 + FNV-1a string hash)    
+ * Mirrors Python's random.Random(url + shape) behavior so every URL+shape    
+ * produces a deterministic, reproducible stipple pattern.    
+ */    
+function createSeededRng(seedStr) {    
+  let h = 2166136261 >>> 0;    
+  for (let i = 0; i < seedStr.length; i++) {    
+    h ^= seedStr.charCodeAt(i);    
+    h = Math.imul(h, 16777619);    
+  }    
+  return function () {    
+    h += 0x6D2B79F5;    
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);    
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);    
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;    
+  };    
+}    
+
+/**    
+ * PIL ImageDraw Wrapper over HTML5 Canvas 2D Context    
+ * Provides exact equivalents for PIL's polygon, rectangle, rounded_rectangle,    
+ * ellipse, pieslice, line (with curve joints), and arc.    
+ */    
+class PilDraw {    
+  constructor(ctx) {    
+    this.ctx = ctx;    
+    this.ctx.imageSmoothingEnabled = false;    
+  }    
+
+  polygon(pts, fill) {    
+    if (!pts || pts.length === 0) return;    
+    const ctx = this.ctx;    
+    ctx.beginPath();    
+    ctx.moveTo(pts[0][0], pts[0][1]);    
+    for (let i = 1; i < pts.length; i++) {    
+      ctx.lineTo(pts[i][0], pts[i][1]);    
+    }    
+    ctx.closePath();    
+    ctx.fillStyle = rgb(fill);    
+    ctx.fill();    
+  }    
+
+  rectangle(box, fill) {    
+    const [x0, y0, x1, y1] = box;    
+    this.ctx.fillStyle = rgb(fill);    
+    this.ctx.fillRect(x0, y0, x1 - x0, y1 - y0);    
+  }    
+
+  rounded_rectangle(box, radius, fill, corners = [true, true, true, true]) {    
+    const [x0, y0, x1, y1] = box;    
+    const w = x1 - x0;    
+    const h = y1 - y0;    
+    const maxR = Math.min(w / 2, h / 2);    
+    const r = Math.min(radius, maxR);    
+    // corners order in PIL: (top-left, top-right, bottom-right, bottom-left)    
+    const [tl, tr, br, bl] = corners;    
+    const rTL = tl ? r : 0;    
+    const rTR = tr ? r : 0;    
+    const rBR = br ? r : 0;    
+    const rBL = bl ? r : 0;    
+
+    const ctx = this.ctx;    
+    ctx.beginPath();    
+    ctx.moveTo(x0 + rTL, y0);    
+    ctx.lineTo(x1 - rTR, y0);    
+    if (rTR > 0) ctx.arcTo(x1, y0, x1, y0 + rTR, rTR);    
+    else ctx.lineTo(x1, y0);    
+
+    ctx.lineTo(x1, y1 - rBR);    
+    if (rBR > 0) ctx.arcTo(x1, y1, x1 - rBR, y1, rBR);    
+    else ctx.lineTo(x1, y1);    
+
+    ctx.lineTo(x0 + rBL, y1);    
+    if (rBL > 0) ctx.arcTo(x0, y1, x0, y1 - rBL, rBL);    
+    else ctx.lineTo(x0, y1);    
+
+    ctx.lineTo(x0, y0 + rTL);    
+    if (rTL > 0) ctx.arcTo(x0, y0, x0 + rTL, y0, rTL);    
+    else ctx.lineTo(x0, y0);    
+
+    ctx.closePath();    
+    ctx.fillStyle = rgb(fill);    
+    ctx.fill();    
+  }    
+
+  ellipse(box, fill = null, outline = null, width = 1) {    
+    const [x0, y0, x1, y1] = box;    
+    const cx = (x0 + x1) / 2;    
+    const cy = (y0 + y1) / 2;    
+    let rx = (x1 - x0) / 2;    
+    let ry = (y1 - y0) / 2;    
+
+    const ctx = this.ctx;    
+    if (fill) {    
+      ctx.beginPath();    
+      ctx.ellipse(cx, cy, Math.max(0, rx), Math.max(0, ry), 0, 0, Math.PI * 2);    
+      ctx.fillStyle = rgb(fill);    
+      ctx.fill();    
+    }    
+    if (outline) {    
+      // PIL draws outline inside the bounding box    
+      const inset = width / 2;    
+      ctx.beginPath();    
+      ctx.ellipse(    
+        cx,    
+        cy,    
+        Math.max(0, rx - inset),    
+        Math.max(0, ry - inset),    
+        0,    
+        0,    
+        Math.PI * 2    
+      );    
+      ctx.strokeStyle = rgb(outline);    
+      ctx.lineWidth = width;    
+      ctx.stroke();    
+    }    
+  }    
+
+  pieslice(box, startDeg, endDeg, fill) {    
+    const [x0, y0, x1, y1] = box;    
+    const cx = (x0 + x1) / 2;    
+    const cy = (y0 + y1) / 2;    
+    const rx = (x1 - x0) / 2;    
+    const ry = (y1 - y0) / 2;    
+
+    const ctx = this.ctx;    
+    ctx.beginPath();    
+    ctx.moveTo(cx, cy);    
+    ctx.ellipse(cx, cy, rx, ry, 0, rad(startDeg), rad(endDeg), false);    
+    ctx.closePath();    
+    ctx.fillStyle = rgb(fill);    
+    ctx.fill();    
+  }    
+
+  arc(box, startDeg, endDeg, fill, width = 1) {    
+    const [x0, y0, x1, y1] = box;    
+    const cx = (x0 + x1) / 2;    
+    const cy = (y0 + y1) / 2;    
+    const inset = width / 2;    
+    const rx = Math.max(0, (x1 - x0) / 2 - inset);    
+    const ry = Math.max(0, (y1 - y0) / 2 - inset);    
+
+    const ctx = this.ctx;    
+    ctx.beginPath();    
+    ctx.ellipse(cx, cy, rx, ry, 0, rad(startDeg), rad(endDeg), false);    
+    ctx.strokeStyle = rgb(fill);    
+    ctx.lineWidth = width;    
+    ctx.lineCap = "butt";    
+    ctx.stroke();    
+  }    
+
+  line(pts, fill, width = 1, joint = null) {    
+    if (!pts || pts.length < 2) return;    
+    const ctx = this.ctx;    
+    ctx.beginPath();    
+    ctx.moveTo(pts[0][0], pts[0][1]);    
+    for (let i = 1; i < pts.length; i++) {    
+      ctx.lineTo(pts[i][0], pts[i][1]);    
+    }    
+    ctx.strokeStyle = rgb(fill);    
+    ctx.lineWidth = width;    
+    ctx.lineJoin = joint === "curve" ? "round" : "miter";    
+    ctx.lineCap = joint === "curve" ? "round" : "butt";    
+    ctx.stroke();    
+  }    
+}    
+
+// --- Helper Geometry Functions from Python ---    
+
+function bez(p0, p1, p2, p3, steps = 24) {    
+  const pts = [];    
+  for (let i = 0; i <= steps; i++) {    
+    const t = i / steps;    
+    const u = 1 - t;    
+    const u3 = u * u * u;    
+    const t3 = t * t * t;    
+    pts.push([    
+      u3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t3 * p3[0],    
+      u3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t3 * p3[1]    
+    ]);    
+  }    
+  return pts;    
+}    
+
+function thick(d, pts, w, fill) {    
+  d.line(pts, fill, w, "curve");    
+  for (const [x, y] of [pts[0], pts[pts.length - 1]]) {    
+    d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill);    
+  }    
+}    
+
+function mirror(pts) {    
+  return pts.map(([x, y]) => [1024 - x, y]);    
+}    
+
+function leaf(d, base, tip, w, fill) {    
+  const [bx, by] = base;    
+  const [tx, ty] = tip;    
+  const L = Math.hypot(tx - bx, ty - by);    
+  const nx = -(ty - by) / L;    
+  const ny = (tx - bx) / L;    
+  const top = bez(    
+    base,    
+    [bx + (tx - bx) * 0.3 + nx * w * 1.6, by + (ty - by) * 0.3 + ny * w * 1.6],    
+    [bx + (tx - bx) * 0.7 + nx * w * 1.2, by + (ty - by) * 0.7 + ny * w * 1.2],    
+    tip    
+  );    
+  const bot = bez(    
+    tip,    
+    [bx + (tx - bx) * 0.7 - nx * w * 1.2, by + (ty - by) * 0.7 - ny * w * 1.2],    
+    [bx + (tx - bx) * 0.3 - nx * w * 1.6, by + (ty - by) * 0.3 - ny * w * 1.6],    
+    base    
+  );    
+  d.polygon([...top, ...bot], fill);    
+}    
+
+// --- All 18 Shape Drawing Functions (Exact Coordinates) ---    
+
+function tree(d) {    
+  const pts = [    
+    [512, 100], [610, 290], [570, 290], [700, 480], [650, 480],    
+    [800, 700], [560, 700], [560, 890]    
+  ];    
+  const left = [...pts].reverse().map(([x, y]) => [1024 - x, y]);    
+  d.polygon([...pts, ...left], GREEN);    
+  d.rectangle([462, 700, 562, 890], BROWN);    
+  const starPts = [];    
+  for (let i = 0; i < 10; i++) {    
+    const r = i % 2 === 0 ? 55 : 24;    
+    const a = rad(-90 + i * 36);    
+    starPts.push([512 + r * Math.cos(a), 75 + r * Math.sin(a)]);    
+  }    
+  d.polygon(starPts, GOLD);    
+  const ornaments = [    
+    [[470, 215], GOLD], [[550, 250], BLUE], [[445, 385], BLUE],    
+    [[600, 395], GOLD], [[330, 610], GOLD], [[695, 610], BLUE],    
+    [[350, 690], BLUE], [[675, 685], GOLD]    
+  ];    
+  for (const [[x, y], c] of ornaments) {    
+    d.ellipse([x - 16, y - 16, x + 16, y + 16], c);    
+  }    
+}    
+
+function candycane(d) {    
+  const [cx, cy, r, w] = [430, 400, 230, 240];    
+  const outer = r + Math.floor(w / 2);    
+  const inner = r - Math.floor(w / 2);    
+  d.pieslice([cx - outer, cy - outer, cx + outer, cy + outer], 180, 360, RED);    
+  d.pieslice([cx - inner, cy - inner, cx + inner, cy + inner], 180, 360, WHITE);    
+  d.rectangle([cx + r - Math.floor(w / 2), cy, cx + r + Math.floor(w / 2), 960], RED);    
+  for (let k = -6; k < 14; k++) {    
+    const o = k * 100;    
+    d.line([[0, 80 + o], [1024, -380 + o]], WHITE, 34);    
+  }    
+}    
+
+function santahat(d) {    
+  d.polygon([    
+    [230, 730], [800, 730], [790, 560], [720, 380], [650, 250],    
+    [590, 215], [500, 260], [380, 400], [280, 580]    
+  ], RED);    
+  d.rounded_rectangle([190, 750, 834, 880], 60, SNOW);    
+  d.ellipse([525, 95, 675, 245], SNOW);    
+}    
+
+function sleigh(d) {    
+  // Sack of toys and presents riding on the back    
+  d.ellipse([200, 250, 400, 440], BROWN);    
+  d.polygon([[270, 262], [330, 262], [300, 215]], BROWN);    
+  d.rectangle([425, 335, 525, 425], BLUE);    
+  d.line([[475, 335], [475, 425]], GOLD, 12);    
+  d.line([[425, 380], [525, 380]], GOLD, 12);    
+  d.rectangle([545, 365, 625, 425], GREEN);    
+  d.line([[585, 365], [585, 425]], GOLD, 10);    
+  // Runner supports and curled runners    
+  d.line([[300, 750], [300, 850]], GOLD, 26);    
+  d.line([[680, 740], [680, 850]], GOLD, 26);    
+  const run = [    
+    ...bez([80, 760], [80, 830], [140, 850], [230, 850]),    
+    [760, 850],    
+    ...bez([760, 850], [870, 850], [940, 820], [935, 730])    
+  ];    
+  d.line(run, GOLD, 34, "curve");    
+  for (const [x, y] of [[80, 760], [935, 730]]) {    
+    d.ellipse([x - 17, y - 17, x + 17, y + 17], GOLD);    
+  }    
+  // Body: tall back, dipped seat line, scrolled front    
+  const body = [    
+    ...bez([200, 740], [140, 690], [120, 520], [150, 380]),    
+    [250, 410], [520, 425], [700, 420],    
+    ...bez([700, 420], [790, 420], [840, 360], [890, 290]),    
+    ...bez([890, 290], [950, 400], [900, 650], [740, 750]),    
+    [300, 765],    
+    ...bez([300, 765], [250, 765], [220, 760], [200, 740])    
+  ];    
+  d.polygon(body, RED);    
+  d.line([[250, 410], [520, 425], [700, 420]], GOLD, 12);    
+  d.line(bez([700, 420], [790, 420], [840, 360], [890, 290]), GOLD, 12);    
+}    
+
+function maple(d) {    
+  d.polygon([    
+    [512, 135], [548, 212], [562, 252], [652, 228], [628, 300], [640, 325],    
+    [618, 425], [650, 415], [705, 357], [730, 398], [848, 383], [822, 468],    
+    [855, 520], [690, 640], [698, 732], [560, 712], [528, 715], [528, 888],    
+    [497, 888], [500, 715], [465, 712], [330, 732], [336, 640], [165, 520],    
+    [200, 468], [177, 382], [293, 398], [308, 350], [388, 430], [375, 238],    
+    [445, 265], [470, 228]    
+  ], RED);    
+}    
+
+function gift(d) {    
+  d.rectangle([200, 380, 824, 900], RED);    
+  d.rectangle([165, 300, 859, 400], GREEN);    
+  d.rectangle([472, 300, 552, 900], GOLD);    
+  d.ellipse([320, 150, 500, 310], GOLD);    
+  d.ellipse([524, 150, 704, 310], GOLD);    
+  d.ellipse([472, 230, 552, 310], GOLD);    
+}    
+
+function snowman(d) {    
+  d.ellipse([287, 515, 737, 965], SNOW);    
+  d.ellipse([397, 325, 627, 555], SNOW);    
+  d.ellipse([422, 165, 602, 345], SNOW);    
+  d.rectangle([380, 150, 644, 178], BLACK);    
+  d.rectangle([430, 30, 594, 152], BLACK);    
+  d.rectangle([430, 115, 594, 145], RED);    
+  d.polygon([[512, 245], [620, 265], [512, 285]], ORANGE);    
+  for (const x of [472, 552]) {    
+    d.ellipse([x - 11, 220 - 11, x + 11, 220 + 11], BLACK);    
+  }    
+  d.rounded_rectangle([395, 330, 629, 380], 20, RED);    
+  d.rectangle([585, 360, 635, 480], RED);    
+  for (const y of [420, 465, 510]) {    
+    d.ellipse([512 - 13, y - 13, 512 + 13, y + 13], BLACK);    
+  }    
+}    
+
+function ornament(d) {    
+  const [cx, cy, r] = [512, 580, 340];    
+  d.ellipse([cx - r, cy - r, cx + r, cy + r], RED);    
+  for (const [y0, y1] of [[330, 365], [795, 830]]) {    
+    for (let y = y0; y < y1; y++) {    
+      const w = Math.sqrt(Math.max(0, r * r - (y - cy) ** 2));    
+      d.line([[cx - w, y], [cx + w, y]], GOLD);    
+    }    
+  }    
+  d.rectangle([447, 180, 577, 250], GOLD);    
+  d.ellipse([472, 85, 552, 185], null, GOLD, 16);    
+}    
+
+function wreath(d) {    
+  const [cx, cy] = [512, 500];    
+  d.ellipse([cx - 410, cy - 410, cx + 410, cy + 410], GREEN);    
+  d.ellipse([cx - 235, cy - 235, cx + 235, cy + 235], WHITE);    
+  for (let i = 0; i < 12; i++) {    
+    const a = rad(i * 30 + 10);    
+    const x = cx + 322 * Math.cos(a);    
+    const y = cy + 322 * Math.sin(a);    
+    d.ellipse([x - 20, y - 20, x + 20, y + 20], RED);    
+  }    
+  d.polygon([[512, 905], [380, 835], [380, 975]], GOLD);    
+  d.polygon([[512, 905], [644, 835], [644, 975]], GOLD);    
+  d.ellipse([480, 873, 544, 937], GOLD);    
+}    
+
+function reindeer(d) {    
+  for (const side of [(p) => p, mirror]) {    
+    thick(d, side([[400, 380], [350, 250], [320, 110]]), 30, DARKBROWN);    
+    thick(d, side([[350, 250], [250, 215], [215, 140]]), 24, DARKBROWN);    
+    thick(d, side([[330, 175], [410, 140], [430, 80]]), 22, DARKBROWN);    
+  }    
+  d.ellipse([195, 340, 325, 470], TAN);    
+  d.ellipse([699, 340, 829, 470], TAN);    
+  d.ellipse([225, 370, 295, 440], NOSE);    
+  d.ellipse([729, 370, 799, 440], NOSE);    
+  d.ellipse([255, 350, 769, 900], TAN);    
+  d.ellipse([422, 825, 602, 920], SKIN);    
+  d.ellipse([472, 800, 552, 870], RED);    
+  for (const x of [425, 599]) {    
+    d.ellipse([x - 20, 430 - 20, x + 20, 430 + 20], BLACK);    
+    d.ellipse([x - 7, 430 - 14, x + 3, 430 - 4], WHITE);    
+  }    
+}    
+
+function stocking(d) {    
+  const pts = [    
+    [300, 230], [680, 230], [680, 620],    
+    ...bez([680, 620], [770, 640], [910, 660], [915, 790]),    
+    ...bez([915, 790], [920, 885], [860, 905], [790, 905]),    
+    [340, 905],    
+    ...bez([340, 905], [270, 905], [255, 840], [290, 780]),    
+    ...bez([290, 780], [320, 730], [300, 700], [300, 620])    
+  ];    
+  d.polygon(pts, RED);    
+  d.polygon([    
+    [340, 905],    
+    ...bez([340, 905], [270, 905], [255, 840], [290, 780]),    
+    [385, 775], [430, 895]    
+  ], GREEN);    
+  d.polygon([    
+    ...bez([915, 790], [920, 885], [860, 905], [790, 905]),    
+    [790, 790]    
+  ], GREEN);    
+  d.rounded_rectangle([270, 120, 710, 270], 50, SNOW);    
+  d.ellipse([480, 40, 540, 120], null, GOLD, 14);    
+  for (const x of [330, 400, 470, 540, 610, 680]) {    
+    d.ellipse([x - 9, 195 - 9, x + 9, 195 + 9], SNOW);    
+  }    
+}    
+
+function bell(d) {    
+  const left = [    
+    ...bez([512, 110], [290, 110], [300, 400], [270, 560]),    
+    ...bez([270, 560], [250, 670], [190, 740], [150, 800])    
+  ];    
+  d.polygon([...left, ...mirror(left).reverse()], YELLOW);    
+  d.rounded_rectangle([130, 780, 894, 860], 40, YELLOW);    
+  d.ellipse([462, 840, 562, 940], DARKBROWN);    
+  d.polygon([[512, 105], [400, 40], [400, 170]], RED);    
+  d.polygon([[512, 105], [624, 40], [624, 170]], RED);    
+  d.ellipse([482, 75, 542, 135], RED);    
+  for (const [x, y] of [[290, 800], [512, 800], [734, 800]]) {    
+    d.ellipse([x - 12, y - 12, x + 12, y + 12], GOLD);    
+  }    
+}    
+
+function star(d) {    
+  const [cx, cy, R, r] = [512, 545, 480, 255];    
+  const pts = [];    
+  for (let i = 0; i < 10; i++) {    
+    const radius = i % 2 === 0 ? R : r;    
+    const a = rad(-90 + i * 36);    
+    pts.push([cx + radius * Math.cos(a), cy + radius * Math.sin(a)]);    
+  }    
+  d.polygon(pts, YELLOW);    
+  for (let i = 0; i < 10; i += 2) {    
+    const a = rad(-90 + i * 36);    
+    const x = cx + (R - 55) * Math.cos(a);    
+    const y = cy + (R - 55) * Math.sin(a);    
+    d.ellipse([x - 20, y - 20, x + 20, y + 20], RED);    
+  }    
+}    
+
+function gingerbread(d) {    
+  const G = GINGER;    
+  thick(d, [[360, 400], [200, 300]], 120, G);    
+  thick(d, [[664, 400], [824, 300]], 120, G);    
+  thick(d, [[440, 700], [350, 880]], 130, G);    
+  thick(d, [[584, 700], [674, 880]], 130, G);    
+  d.rounded_rectangle([320, 300, 704, 760], 90, G);    
+  d.ellipse([392, 70, 632, 310], G);    
+  for (const x of [462, 562]) {    
+    d.ellipse([x - 16, 175 - 16, x + 16, 175 + 16], BLACK);    
+  }    
+  d.arc([452, 190, 572, 270], 20, 160, BLACK, 12);    
+  for (const x of [200, 824]) {    
+    d.ellipse([x - 28, 295 - 28, x + 28, 295 + 28], RED);    
+  }    
+  d.polygon([[512, 318], [430, 280], [430, 356]], GREEN);    
+  d.polygon([[512, 318], [594, 280], [594, 356]], GREEN);    
+  d.ellipse([494, 300, 530, 336], GREEN);    
+}    
+
+function candle(d) {    
+  d.rounded_rectangle([335, 330, 689, 900], 30, RED);    
+  d.ellipse([335, 300, 689, 370], RED);    
+  d.line([[512, 335], [512, 280]], BLACK, 10);    
+  const flame = [    
+    ...bez([512, 60], [430, 170], [430, 270], [512, 285]),    
+    ...bez([512, 285], [594, 270], [594, 170], [512, 60])    
+  ];    
+  d.polygon(flame, ORANGE);    
+  d.polygon([[512, 150], [480, 235], [512, 270], [544, 235]], YELLOW);    
+  for (const [base, tip] of [    
+    [[420, 905], [250, 850]],    
+    [[420, 905], [260, 960]],    
+    [[604, 905], [774, 850]],    
+    [[604, 905], [764, 960]]    
+  ]) {    
+    leaf(d, base, tip, 34, GREEN);    
+  }    
+  for (const x of [480, 512, 544]) {    
+    d.ellipse([x - 20, 905 - 20, x + 20, 905 + 20], RED);    
+  }    
+}    
+
+function mug(d) {    
+  d.ellipse([650, 400, 880, 760], null, SNOW, 60);    
+  d.rounded_rectangle([250, 330, 700, 880], 70, RED);    
+  d.ellipse([250, 295, 700, 375], DARKBROWN);    
+  for (const [x, y] of [[330, 250], [450, 230], [570, 255]]) {    
+    d.rounded_rectangle([x - 55, y - 45, x + 55, y + 45], 22, PINK);    
+  }    
+  d.rectangle([250, 745, 700, 790], GREEN);    
+  d.rectangle([250, 420, 700, 450], GREEN);    
+}    
+
+function mitten(d) {    
+  d.ellipse([185, 480, 365, 720], RED);    
+  d.rounded_rectangle([300, 150, 720, 880], 210, RED, [true, true, false, false]);    
+  d.rounded_rectangle([280, 790, 740, 950], 45, SNOW);    
+  d.rectangle([300, 780, 720, 810], GREEN);    
+  for (const x of [360, 430, 500, 570, 640, 700]) {    
+    d.ellipse([x - 12, 870 - 12, x + 12, 870 + 12], WHITE);    
+  }    
+}    
+
+function santa(d) {    
+  d.polygon([    
+    [290, 360], [734, 360], [720, 250], [660, 160], [580, 100],    
+    [500, 100], [400, 150], [330, 250]    
+  ], RED);    
+  d.ellipse([650, 55, 770, 175], SNOW);    
+  d.ellipse([360, 380, 664, 640], SKIN);    
+  d.rounded_rectangle([270, 320, 754, 420], 48, SNOW);    
+  const side = [    
+    ...bez([285, 500], [200, 690], [330, 900], [512, 990]),    
+    ...bez([512, 990], [512, 990], [512, 990], [512, 990], 1)    
+  ];    
+  d.polygon([...side, ...mirror(side).reverse()], SNOW);    
+  d.ellipse([385, 540, 520, 625], SNOW);    
+  d.ellipse([504, 540, 639, 625], SNOW);    
+  d.ellipse([482, 505, 542, 565], NOSE);    
+  for (const x of [445, 579]) {    
+    d.ellipse([x - 14, 470 - 14, x + 14, 470 + 14], BLACK);    
+  }    
+}    
+
+// --- Shape Registry (Exact Centers & Order) ---    
+
+const SHAPES = {    
+  tree:        { paint: tree,        center: [512, 565], emoji: "🎄", label: "Tree" },    
+  candycane:   { paint: candycane,   center: [660, 660], emoji: "🍬", label: "Candy Cane" },    
+  santahat:    { paint: santahat,    center: [512, 590], emoji: "🎅", label: "Santa Hat" },    
+  sleigh:      { paint: sleigh,      center: [480, 592], emoji: "🛷", label: "Sleigh" },    
+  gift:        { paint: gift,        center: [512, 640], emoji: "🎁", label: "Gift" },    
+  snowman:     { paint: snowman,     center: [512, 740], emoji: "⛄", label: "Snowman" },    
+  ornament:    { paint: ornament,    center: [512, 580], emoji: "🔮", label: "Ornament" },    
+  wreath:      { paint: wreath,      center: [512, 500], emoji: "🌿", label: "Wreath" },    
+  reindeer:    { paint: reindeer,    center: [512, 625], emoji: "🦌", label: "Reindeer" },    
+  stocking:    { paint: stocking,    center: [490, 440], emoji: "🧦", label: "Stocking" },    
+  bell:        { paint: bell,        center: [512, 560], emoji: "🔔", label: "Bell" },    
+  star:        { paint: star,        center: [512, 545], emoji: "⭐", label: "Star" },    
+  gingerbread: { paint: gingerbread, center: [512, 530], emoji: "🍪", label: "Gingerbread" },    
+  candle:      { paint: candle,      center: [512, 640], emoji: "🕯️", label: "Candle" },    
+  mug:         { paint: mug,         center: [475, 600], emoji: "☕", label: "Cocoa Mug" },    
+  mitten:      { paint: mitten,      center: [510, 540], emoji: "🧤", label: "Mitten" },    
+  santa:       { paint: santa,       center: [512, 775], emoji: "🤶", label: "Santa" },    
+  maple:       { paint: maple,       center: [512, 565], emoji: "🍁", label: "Maple Leaf" }    
+};    
+
+const CHRISTMAS = [    
+  "tree", "candycane", "santahat", "sleigh", "gift", "snowman", "ornament", "wreath",    
+  "reindeer", "stocking", "bell", "star", "gingerbread", "candle",    
+  "mug", "mitten", "santa"    
+];    
+
+const STYLE = {};    
+
+/**    
+ * Generates the exact QR matrix using Error Correction Level M and border 0,    
+ * finding the smallest valid QR version (1..40) that fits the URL.    
+ */    
+function buildQrMatrix(url) {    
+  for (let ver = 1; ver <= 40; ver++) {    
+    try {    
+      const qr = qrcode(ver, "M");    
+      qr.addData(url);    
+      qr.make();    
+      const n = qr.getModuleCount();    
+      const matrix = [];    
+      for (let r = 0; r < n; r++) {    
+        const row = [];    
+        for (let c = 0; c < n; c++) {    
+          row.push(qr.isDark(r, c));    
+        }    
+        matrix.push(row);    
+      }    
+      return { version: ver, n, matrix };    
+    } catch (err) {    
+      // Try next larger QR version if data exceeds capacity    
+    }    
+  }    
+  throw new Error("URL is too long for a QR code.");    
+}    
+
+/**    
+ * Core Rendering Function: exact port of make(shape, url, output, mono=False)    
+ * Renders onto the supplied targetCanvas (1024x1024).    
+ */    
+function renderShapedQrToCanvas(shapeKey, url, mono, targetCanvas) {    
+  const shapeDef = SHAPES[shapeKey] || SHAPES.tree;    
+  const { paint, center } = shapeDef;    
+  const [styleF, density] = STYLE[shapeKey] || [3, 0.95];    
+
+  const { version, n, matrix } = buildQrMatrix(url);    
+
+  const cell = Math.max(3, Math.min(8, Math.floor(330 / (n + 2))));    
+  const f = styleF || cell;    
+  const left = center[0] - Math.floor((n * cell) / 2);    
+  const top = center[1] - Math.floor((n * cell) / 2);    
+
+  // Blank zone around the QR    
+  const x0 = left - 3 * cell;    
+  const y0 = top - 3 * cell;    
+  const x1 = left + (n + 3) * cell;    
+  const y1 = top + (n + 3) * cell;    
+
+  // Offscreen colored picture of the shape    
+  const artCanvas = document.createElement("canvas");    
+  artCanvas.width = SIZE;    
+  artCanvas.height = SIZE;    
+  const artCtx = artCanvas.getContext("2d", { willReadFrequently: true });    
+  artCtx.fillStyle = rgb(WHITE);    
+  artCtx.fillRect(0, 0, SIZE, SIZE);    
+  paint(new PilDraw(artCtx));    
+
+  const artData = artCtx.getImageData(0, 0, SIZE, SIZE).data;    
+
+  // Target output canvas    
+  targetCanvas.width = SIZE;    
+  targetCanvas.height = SIZE;    
+  const ctx = targetCanvas.getContext("2d");    
+  ctx.imageSmoothingEnabled = false;    
+  ctx.fillStyle = rgb(WHITE);    
+  ctx.fillRect(0, 0, SIZE, SIZE);    
+
+  const rng = createSeededRng(url + shapeKey);    
+
+  // Decorative colored filler (finer cells = smoother edges)    
+  const startY = (top % f) - f;    
+  const startX = (left % f) - f;    
+
+  for (let y = startY; y < SIZE; y += f) {    
+    for (let x = startX; x < SIZE; x += f) {    
+      if (x < x1 && x + f > x0 && y < y1 && y + f > y0) {    
+        continue;    
+      }    
+      const mx = x + Math.floor(f / 2);    
+      const my = y + Math.floor(f / 2);    
+      if (mx >= 0 && mx < SIZE && my >= 0 && my < SIZE) {    
+        const idx = (my * SIZE + mx) * 4;    
+        const r = artData[idx];    
+        const g = artData[idx + 1];    
+        const b = artData[idx + 2];    
+
+        // Check c != WHITE (allow slight anti-aliasing tolerance <= 250 or exact match)    
+        if (r < 252 || g < 252 || b < 252) {    
+          const key = `${r},${g},${b}`;    
+          if (SOLID_KEYS.has(key) || rng() < density) {    
+            ctx.fillStyle = mono ? rgb(MONO) : `rgb(${r}, ${g}, ${b})`;    
+            ctx.fillRect(x, y, f, f);    
+          }    
+        }    
+      }    
+    }    
+  }    
+
+  // The real QR code    
+  ctx.fillStyle = rgb(QR_COLOR);    
+  for (let qy = 0; qy < n; qy++) {    
+    for (let qx = 0; qx < n; qx++) {    
+      if (matrix[qy][qx]) {    
+        const x = left + qx * cell;    
+        const y = top + qy * cell;    
+        ctx.fillRect(x, y, cell, cell);    
+      }    
+    }    
+  }    
+
+  return { version, n };    
+}    
+
+// --- UI State & DOM Wiring ---    
+
+const state = {    
+  url: "https://www.2011stories.com",    
+  shape: "tree",    
+  mono: false    
+};    
+
+const startupModal = document.getElementById("startupModal");    
+const modalUrlForm = document.getElementById("modalUrlForm");    
+const modalUrlInput = document.getElementById("modalUrlInput");    
+
+const headerUrlForm = document.getElementById("headerUrlForm");    
+const headerUrlInput = document.getElementById("headerUrlInput");    
+const monoToggle = document.getElementById("monoToggle");    
+
+const shapeGrid = document.getElementById("shapeGrid");    
+const shapeDropdown = document.getElementById("shapeDropdown");    
+const qrCanvas = document.getElementById("qrCanvas");    
+
+const activeShapeBadge = document.getElementById("activeShapeBadge");    
+const qrMetaInfo = document.getElementById("qrMetaInfo");    
+const activeUrlDisplay = document.getElementById("activeUrlDisplay");    
+
+const downloadBtn = document.getElementById("downloadBtn");    
+const mobileDownloadBtn = document.getElementById("mobileDownloadBtn");    
+const downloadBtnText = document.getElementById("downloadBtnText");    
+const downloadAllBtn = document.getElementById("downloadAllBtn");    
+const downloadAllBtnText = document.getElementById("downloadAllBtnText");    
+const toast = document.getElementById("toast");    
+
+let toastTimer = null;    
+function showToast(msg) {    
+  toast.textContent = msg;    
+  toast.classList.remove("opacity-0", "translate-y-2");    
+  toast.classList.add("opacity-100", "translate-y-0");    
+  clearTimeout(toastTimer);    
+  toastTimer = setTimeout(() => {    
+    toast.classList.add("opacity-0", "translate-y-2");    
+    toast.classList.remove("opacity-100", "translate-y-0");    
+  }, 2600);    
+}    
+
+/**    
+ * Generates a small 64x64 thumbnail preview of each shape for the shape menu    
+ */    
+function createShapeThumbnailDataUrl(shapeKey) {    
+  const fullCanvas = document.createElement("canvas");    
+  fullCanvas.width = SIZE;    
+  fullCanvas.height = SIZE;    
+  const fullCtx = fullCanvas.getContext("2d");    
+  fullCtx.fillStyle = "#ffffff";    
+  fullCtx.fillRect(0, 0, SIZE, SIZE);    
+  SHAPES[shapeKey].paint(new PilDraw(fullCtx));    
+
+  const thumb = document.createElement("canvas");    
+  thumb.width = 72;    
+  thumb.height = 72;    
+  const tCtx = thumb.getContext("2d");    
+  tCtx.drawImage(fullCanvas, 0, 0, 72, 72);    
+  return thumb.toDataURL("image/png");    
+}    
+
+function buildShapeMenu() {    
+  shapeGrid.innerHTML = "";    
+  shapeDropdown.innerHTML = "";    
+
+  Object.entries(SHAPES).forEach(([key, def]) => {    
+    // Dropdown option    
+    const opt = document.createElement("option");    
+    opt.value = key;    
+    opt.textContent = `${def.emoji} ${def.label} (${key})`;    
+    shapeDropdown.appendChild(opt);    
+
+    // Visual card button    
+    const btn = document.createElement("button");    
+    btn.type = "button";    
+    btn.dataset.shape = key;    
+    btn.className =    
+      "shape-card group flex flex-col items-center p-2.5 rounded-xl border text-center transition cursor-pointer focus:outline-none";    
+
+    const thumbUrl = createShapeThumbnailDataUrl(key);    
+    btn.innerHTML = `    
+      <div class="w-14 h-14 rounded-lg bg-white border border-slate-100 p-1 mb-1.5 flex items-center justify-center overflow-hidden shadow-2xs group-hover:scale-105 transition-transform">    
+        <img src="${thumbUrl}" alt="${def.label}" class="w-full h-full object-contain" />    
+      </div>    
+      <span class="text-xs font-semibold text-slate-800 leading-tight">${def.label}</span>    
+      <span class="text-[10px] font-mono text-slate-400 mt-0.5">${key}</span>    
+    `;    
+
+    btn.addEventListener("click", () => {    
+      selectShape(key);    
+    });    
+
+    shapeGrid.appendChild(btn);    
+  });    
+}    
+
+function syncMenuHighlight() {    
+  shapeDropdown.value = state.shape;    
+  document.querySelectorAll(".shape-card").forEach((card) => {    
+    const isSelected = card.dataset.shape === state.shape;    
+    if (isSelected) {    
+      card.classList.add("border-red-500", "bg-red-50/70", "ring-2", "ring-red-500/25");    
+      card.classList.remove("border-slate-200", "bg-white", "hover:bg-slate-50");    
+    } else {    
+      card.classList.remove("border-red-500", "bg-red-50/70", "ring-2", "ring-red-500/25");    
+      card.classList.add("border-slate-200", "bg-white", "hover:bg-slate-50");    
+    }    
+  });    
+}    
+
+function regenerate() {    
+  const cleanUrl = state.url.trim() || "https://www.2011stories.com";    
+  state.url = cleanUrl;    
+  headerUrlInput.value = cleanUrl;    
+  modalUrlInput.value = cleanUrl;    
+
+  try {    
+    const { version, n } = renderShapedQrToCanvas(state.shape, cleanUrl, state.mono, qrCanvas);    
+    const def = SHAPES[state.shape];    
+    activeShapeBadge.textContent = `${def.emoji} ${state.shape}`;    
+    qrMetaInfo.textContent = `QR version ${version}, ${n}×${n} modules`;    
+    activeUrlDisplay.textContent = cleanUrl;    
+    downloadBtnText.textContent = `Download ${state.shape}_qr.png`;    
+    syncMenuHighlight();    
+  } catch (err) {    
+    showToast(err.message || "Could not generate QR code for this URL.");    
+  }    
+}    
+
+function selectShape(shapeKey) {    
+  if (!SHAPES[shapeKey]) return;    
+  state.shape = shapeKey;    
+  regenerate();    
+}    
+
+function downloadCurrentPng() {    
+  const link = document.createElement("a");    
+  link.download = `${state.shape}_qr.png`;    
+  link.href = qrCanvas.toDataURL("image/png");    
+  document.body.appendChild(link);    
+  link.click();    
+  document.body.removeChild(link);    
+  showToast(`Downloaded ${state.shape}_qr.png`);    
+}    
+
+async function downloadAllChristmasZip() {    
+  if (typeof JSZip === "undefined") {    
+    showToast("ZIP library unavailable.");    
+    return;    
+  }    
+  downloadAllBtn.disabled = true;    
+  downloadAllBtnText.textContent = "Generating 17 shapes...";    
+
+  // Yield briefly so UI updates    
+  await new Promise((r) => setTimeout(r, 30));    
+
+  try {    
+    const zip = new JSZip();    
+    const offscreen = document.createElement("canvas");    
+    for (const s of CHRISTMAS) {    
+      renderShapedQrToCanvas(s, state.url, state.mono, offscreen);    
+      const dataUrl = offscreen.toDataURL("image/png");    
+      const base64Data = dataUrl.split(",")[1];    
+      zip.file(`${s}_qr.png`, base64Data, { base64: true });    
+    }    
+    const blob = await zip.generateAsync({ type: "blob" });    
+    const url = URL.createObjectURL(blob);    
+    const link = document.createElement("a");    
+    link.href = url;    
+    link.download = state.mono ? "christmas_qr_codes_mono.zip" : "christmas_qr_codes.zip";    
+    document.body.appendChild(link);    
+    link.click();    
+    document.body.removeChild(link);    
+    URL.revokeObjectURL(url);    
+    showToast("Downloaded all 17 Christmas QR codes!");    
+  } catch (err) {    
+    showToast("Error creating ZIP archive.");    
+  } finally {    
+    downloadAllBtn.disabled = false;    
+    downloadAllBtnText.textContent = "Download All 17 Christmas (ZIP)";    
+  }    
+}    
+
+// Event Listeners    
+
+// 1. Startup Modal Form Submit (Enter key or Generate button)    
+modalUrlForm.addEventListener("submit", (e) => {    
+  e.preventDefault();    
+  const entered = modalUrlInput.value.trim();    
+  if (entered) {    
+    state.url = entered;    
+  }    
+  startupModal.classList.add("opacity-0", "pointer-events-none");    
+  setTimeout(() => {    
+    startupModal.style.display = "none";    
+  }, 200);    
+  regenerate();    
+});    
+
+// 2. Header URL Input Submit (Enter key or Update button)    
+headerUrlForm.addEventListener("submit", (e) => {    
+  e.preventDefault();    
+  const entered = headerUrlInput.value.trim();    
+  if (entered) {    
+    state.url = entered;    
+    regenerate();    
+    showToast("QR code updated!");    
+  }    
+});    
+
+// 3. Shape Dropdown Change    
+shapeDropdown.addEventListener("change", (e) => {    
+  selectShape(e.target.value);    
+});    
+
+// 4. Monochrome Toggle    
+monoToggle.addEventListener("change", (e) => {    
+  state.mono = e.target.checked;    
+  regenerate();    
+});    
+
+// 5. Download Buttons    
+downloadBtn.addEventListener("click", downloadCurrentPng);    
+mobileDownloadBtn.addEventListener("click", downloadCurrentPng);    
+downloadAllBtn.addEventListener("click", downloadAllChristmasZip);    
+
+// Initialize on load    
+window.addEventListener("DOMContentLoaded", () => {    
+  buildShapeMenu();    
+  regenerate();    
+  modalUrlInput.focus();    
+  modalUrlInput.select();    
+});
+
+</script>  </body>
+
+</html> 
