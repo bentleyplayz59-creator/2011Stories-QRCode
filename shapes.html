@@ -260,7 +260,7 @@
         </div>
         <div>
           <h2 class="text-xl font-bold text-slate-900">Shaped QR Generator</h2>
-          <p class="text-xs text-slate-500 font-medium">18 Festive & Classic Vector-Art Shapes</p>
+          <p class="text-xs text-slate-500 font-medium">17 Festive & Classic Vector-Art Shapes</p>
         </div>
       </div>
 
@@ -420,7 +420,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
-          <span id="downloadAllBtnText">Download All 17 Christmas (ZIP)</span>
+          <span id="downloadAllBtnText">Download All 16 Christmas (ZIP)</span>
         </button>
       </div>
     </section>
@@ -982,27 +982,6 @@
       }
     }
 
-    function santa(d) {
-      d.polygon([
-        [290, 360], [734, 360], [720, 250], [660, 160], [580, 100],
-        [500, 100], [400, 150], [330, 250]
-      ], RED);
-      d.ellipse([650, 55, 770, 175], SNOW);
-      d.ellipse([360, 380, 664, 640], SKIN);
-      d.rounded_rectangle([270, 320, 754, 420], 48, SNOW);
-      const side = [
-        ...bez([285, 500], [200, 690], [330, 900], [512, 990]),
-        ...bez([512, 990], [512, 990], [512, 990], [512, 990], 1)
-      ];
-      d.polygon([...side, ...mirror(side).reverse()], SNOW);
-      d.ellipse([385, 540, 520, 625], SNOW);
-      d.ellipse([504, 540, 639, 625], SNOW);
-      d.ellipse([482, 505, 542, 565], NOSE);
-      for (const x of [445, 579]) {
-        d.ellipse([x - 14, 470 - 14, x + 14, 470 + 14], BLACK);
-      }
-    }
-
     // --- Shape Registry (Exact Centers & Order) ---
 
     const SHAPES = {
@@ -1022,14 +1001,13 @@
       candle:      { paint: candle,      center: [512, 640], emoji: "🕯️", label: "Candle" },
       mug:         { paint: mug,         center: [475, 600], emoji: "☕", label: "Cocoa Mug" },
       mitten:      { paint: mitten,      center: [510, 540], emoji: "🧤", label: "Mitten" },
-      santa:       { paint: santa,       center: [512, 775], emoji: "🤶", label: "Santa" },
       maple:       { paint: maple,       center: [512, 565], emoji: "🍁", label: "Maple Leaf" }
     };
 
     const CHRISTMAS = [
       "tree", "candycane", "santahat", "sleigh", "gift", "snowman", "ornament", "wreath",
       "reindeer", "stocking", "bell", "star", "gingerbread", "candle",
-      "mug", "mitten", "santa"
+      "mug", "mitten"
     ];
 
     const STYLE = {};
@@ -1282,7 +1260,7 @@
         return;
       }
       downloadAllBtn.disabled = true;
-      downloadAllBtnText.textContent = "Generating 17 shapes...";
+      downloadAllBtnText.textContent = "Generating 16 shapes...";
 
       await new Promise((r) => setTimeout(r, 30));
 
@@ -1304,12 +1282,12 @@
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
-        showToast("Downloaded all 17 Christmas QR codes!");
+        showToast("Downloaded all 16 Christmas QR codes!");
       } catch (err) {
         showToast("Error creating ZIP archive.");
       } finally {
         downloadAllBtn.disabled = false;
-        downloadAllBtnText.textContent = "Download All 17 Christmas (ZIP)";
+        downloadAllBtnText.textContent = "Download All 16 Christmas (ZIP)";
       }
     }
 
