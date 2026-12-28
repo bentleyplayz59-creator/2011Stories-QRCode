@@ -7,7 +7,7 @@
   <!-- Tailwind CSS -->
   <script id="tailwindCdn" src="https://cdn.tailwindcss.com"></script>
   <!-- Load the compiled local stylesheet first so styling does not depend on the Tailwind CDN. -->
-  <link rel="stylesheet" href="/tailwind.css?v=20261204-1" />
+  <link rel="stylesheet" href="./tailwind.css?v=20261204-1" />
   <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -259,7 +259,9 @@
     .cbtn{display:block;width:100%;margin-top:6px;padding:9px;border-radius:8px;background:#0f172a;color:#fff;font-weight:600;text-align:center;cursor:pointer}
     #dropZone{display:block;border:2px dashed #cbd5e1;border-radius:12px;padding:18px;text-align:center;cursor:pointer}
     #dropZone.over,#dropZone:focus-within{border-color:#ef4444;background:#fef2f2}
-    #customMsg{color:#b91c1c;font-weight:600}
+    .fld{display:block;margin-top:6px;font-weight:600}
+      .fld select,.fld input{display:block;width:100%;margin-top:2px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a}
+      #customMsg{color:#b91c1c;font-weight:600}
     #customGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
     #customGrid button{cursor:pointer;width:100%}
   </style>
@@ -392,10 +394,18 @@
     </div>
 
       <div id="customPanel" hidden>
-        <p>1. Copy this prompt into any AI and finish the last line with the shape you want.</p>
+        <button type="button" class="cbtn" id="showExample">See our generator’s promo code</button>
+        <p>1. Choose where the QR code goes and what it opens.</p>
+        <label class="fld">Position<select id="qrPlace"><option value="512,512">Middle</option><option value="512,340">Top</option><option value="512,684">Bottom</option><option value="340,512">Left</option><option value="684,512">Right</option></select></label>
+        <label class="fld">QR code holds<select id="qrType"><option value="">The link at the top of the page</option><option value="link">A different link</option><option value="wifi">Wi-Fi login</option><option value="text">Plain text</option><option value="phone">Phone number</option><option value="email">Email address</option></select></label>
+        <label class="fld" id="qrValWrap" hidden><span id="qrValName">Value</span><input id="qrVal" autocomplete="off"></label>
+        <label class="fld" id="qrPassWrap" hidden>Wi-Fi password (leave empty if none)<input id="qrPass" autocomplete="off"></label>
+        <p>2. Copy this prompt into any AI and finish the last line with the shape you want.</p>
+        <p><a href="https://qr.2011stories.com/shapes/onboarding.txt" target="_blank" rel="noopener" style="text-decoration:underline">Read the master prompt</a></p>
         <textarea id="aiPrompt" readonly aria-label="Prompt for your AI"></textarea>
         <button type="button" class="cbtn" id="copyPrompt">Copy prompt</button>
-        <p>2. Upload the .qrcode file it gives you.</p>
+        <button type="button" class="cbtn" id="copyFull">AI can’t open links? Copy the full instructions</button>
+        <p>3. Upload the .qrcode file it gives you.</p>
         <label id="dropZone">Choose a file or drop it here
           <input type="file" id="shapeFile" class="sr-only" />
         </label>
@@ -1147,6 +1157,7 @@ function spiky(n,x,y,R,r,c,d){const p=[];for(let i=0;i<n*2;i++){const a=rad(-90+
     try { qrOffsets = JSON.parse(localStorage.getItem("qrOffsets2")) || {}; } catch (e) {}
 
     function buildQrMatrix(url) {
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
       for (let ver = 1; ver <= 40; ver++) {
         try {
           const qr = qrcode(ver, "M");
@@ -1172,7 +1183,7 @@ function spiky(n,x,y,R,r,c,d){const p=[];for(let i=0;i<n*2;i++){const a=rad(-90+
     function renderShapedQrToCanvas(shapeKey, url, mono, targetCanvas) {
       const shapeDef = SHAPES[shapeKey] || SHAPES.tree;
       const { paint, center } = shapeDef;
-      const { version, n, matrix } = buildQrMatrix(url);
+      const { version, n, matrix } = buildQrMatrix(shapeDef.content || url);
       const artCanvas = document.createElement("canvas");
       artCanvas.width = SIZE;
       artCanvas.height = SIZE;
@@ -1271,10 +1282,18 @@ function spiky(n,x,y,R,r,c,d){const p=[];for(let i=0;i<n*2;i++){const a=rad(-90+
         }
         return null;
       };
-      let spot = shapeDef.custom ? fit(clear, 600, 6) || fit(sum, 600, 2) : fit(sum, 250, 2);
+      let spot = shapeDef.custom ? fit(clear, 450, 8) || fit(sum, 420, 8) : fit(sum, 250, 2);
+      if (shapeDef.qr) {
+        // The shape file says where the code goes and how big it is.
+        const q = shapeDef.qr;
+        const c = Math.max(4, Math.floor(Math.max(300, Math.min(600, q.size * scale)) / (n + 6)));
+        const size = (n + 6) * c;
+        const at = (v) => Math.round(Math.max(0, Math.min(SIZE - size, v - size / 2)));
+        spot = { x: at(dx + (q.x - minX) * scale), y: at(dy + (q.y - minY) * scale), size, cell: c };
+      }
       let cell;
       if (!spot) {
-        const c = Math.max(2, Math.floor(200 / (n + 6)));
+        const c = Math.max(2, Math.floor((shapeDef.custom ? 360 : 200) / (n + 6)));
         spot = { x: Math.round(ax - (n + 6) * c / 2), y: Math.round(ay - (n + 6) * c / 2), size: (n + 6) * c, cell: c, loose: true };
       }
       const [ox, oy] = qrOffsets[shapeKey] || [0, 0];
@@ -1445,7 +1464,8 @@ function spiky(n,x,y,R,r,c,d){const p=[];for(let i=0;i<n*2;i++){const a=rad(-90+
         const def = SHAPES[state.shape];
         activeShapeBadge.textContent = `${def.emoji} ${state.shape}`;
         qrMetaInfo.textContent = `QR version ${version}, ${n}×${n} modules`;
-        activeUrlDisplay.textContent = cleanUrl;
+        const own = def.content;
+        activeUrlDisplay.textContent = !own ? cleanUrl : own.startsWith("WIFI:") ? "Wi-Fi login (this shape’s own code)" : own;
         downloadBtnText.textContent = `Download ${state.shape}_qr.png`;
         syncMenuHighlight();
         syncSliders();
@@ -1570,31 +1590,31 @@ function spiky(n,x,y,R,r,c,d){const p=[];for(let i=0;i<n*2;i++){const a=rad(-90+
     });
 
     // --- Custom shapes (.qrcode files are plain JSON data, never run as code) ---
-    const AI_PROMPT = `You are designing the background SHAPE that a QR code sits inside. It is not a standalone logo: the website places a black and white QR code on top of the middle of your art. Success means a bold, instantly recognizable solid silhouette with the QR code resting comfortably inside it.
+    const EXAMPLE = {"format":"qrcode-shape","name":"Shaped QR Studio","emoji":"✨","example":true,"content":"https://qr.2011stories.com","center":[512,540],"qr":{"x":512,"y":540,"size":384},"layers":[{"type":"rect","color":"#ff4d6d","box":[30,30,994,994],"radius":150},{"type":"rect","color":"#101b3d","box":[50,50,974,974],"radius":132},{"type":"line","color":"#ffffff","width":20,"points":[[174,114],[168,108],[160,103],[151,101],[141,100],[131,102],[123,106],[116,111],[112,118],[111,125],[113,132],[118,139],[125,144],[134,147],[144,148],[144,148],[154,149],[163,152],[170,157],[175,164],[177,171],[176,178],[172,185],[165,190],[157,194],[147,196],[137,195],[128,193],[120,188],[114,182]]},{"type":"line","color":"#ffffff","width":20,"points":[[203,100],[203,196]]},{"type":"line","color":"#ffffff","width":20,"points":[[269,100],[269,196]]},{"type":"line","color":"#ffffff","width":20,"points":[[203,148],[269,148]]},{"type":"line","color":"#ffffff","width":20,"points":[[295,196],[328,100],[361,196]]},{"type":"line","color":"#ffffff","width":20,"points":[[310,162],[346,162]]},{"type":"line","color":"#ffffff","width":20,"points":[[387,196],[387,100],[423,100],[423,100],[430,101],[436,103],[442,106],[447,110],[450,115],[452,120],[453,126],[452,132],[450,137],[447,142],[442,146],[436,149],[430,151],[423,152],[387,152]]},{"type":"line","color":"#ffffff","width":20,"points":[[545,100],[479,100],[479,196],[545,196]]},{"type":"line","color":"#ffffff","width":20,"points":[[479,148],[528,148]]},{"type":"line","color":"#ffffff","width":20,"points":[[571,100],[571,196],[597,196],[597,196],[606,195],[615,191],[622,186],[628,178],[633,169],[636,159],[637,148],[636,137],[633,127],[628,118],[622,110],[615,105],[606,101],[597,100],[571,100]]},{"type":"line","color":"#ffffff","width":20,"points":[[821,148],[818,169],[809,186],[795,195],[781,195],[767,186],[758,169],[755,148],[758,127],[767,110],[781,101],[795,101],[809,110],[818,127],[821,148]]},{"type":"line","color":"#ffffff","width":20,"points":[[795,165],[824,201]]},{"type":"line","color":"#ffffff","width":20,"points":[[847,196],[847,100],[883,100],[883,100],[890,101],[896,102],[902,105],[907,109],[910,114],[912,119],[913,125],[912,131],[910,136],[907,141],[902,144],[896,147],[890,149],[883,150],[847,150]]},{"type":"line","color":"#ffffff","width":20,"points":[[880,150],[913,196]]},{"type":"line","color":"#ffc83d","width":14,"points":[[355,234],[352,230],[346,228],[340,226],[333,226],[326,227],[320,229],[315,232],[312,236],[312,240],[313,244],[316,248],[321,251],[328,252],[335,253],[335,253],[342,254],[348,255],[353,258],[356,262],[358,266],[357,270],[354,274],[349,277],[343,279],[337,280],[330,280],[323,278],[318,276],[314,272]]},{"type":"line","color":"#ffc83d","width":14,"points":[[388,226],[434,226]]},{"type":"line","color":"#ffc83d","width":14,"points":[[411,226],[411,280]]},{"type":"line","color":"#ffc83d","width":14,"points":[[464,226],[464,261],[464,261],[464,265],[466,269],[469,273],[472,276],[477,278],[482,280],[487,280],[492,280],[497,278],[501,276],[505,273],[507,269],[509,265],[510,261],[510,226]]},{"type":"line","color":"#ffc83d","width":14,"points":[[540,226],[540,280],[558,280],[558,280],[564,279],[570,277],[575,274],[580,270],[583,265],[585,259],[586,253],[585,247],[583,241],[580,236],[575,232],[570,229],[564,227],[558,226],[540,226]]},{"type":"line","color":"#ffc83d","width":14,"points":[[626,226],[626,280]]},{"type":"line","color":"#ffc83d","width":14,"points":[[712,253],[710,265],[704,274],[694,279],[684,279],[675,274],[669,265],[666,253],[669,241],[675,232],[684,227],[694,227],[704,232],[710,241],[712,253]]},{"type":"rect","color":"#ffffff","box":[308,336,716,744],"radius":40},{"type":"line","color":"#2ee6c5","width":22,"points":[[280,393],[280,308],[365,308]]},{"type":"line","color":"#2ee6c5","width":22,"points":[[744,393],[744,308],[659,308]]},{"type":"line","color":"#2ee6c5","width":22,"points":[[280,687],[280,772],[365,772]]},{"type":"line","color":"#2ee6c5","width":22,"points":[[744,687],[744,772],[659,772]]},{"type":"path","color":"#ff4d6d","d":"M170 470 C60 400 80 300 130 300 Q160 300 170 335 Q180 300 210 300 C260 300 280 400 170 470Z"},{"type":"path","color":"#ffc83d","d":"M854 298 L878 357 L941 362 L893 403 L908 464 L854 431 L800 464 L815 403 L767 362 L830 357Z"},{"type":"path","color":"#35c46a","d":"M170 540 L230 625 L205 625 L255 705 L85 705 L135 625 L110 625Z"},{"type":"rect","color":"#a8703d","box":[154,705,186,740],"radius":0},{"type":"path","color":"#b48cff","d":"M790 660 C790 535 920 535 920 660 L920 742 L898 718 L876 742 L855 718 L833 742 L812 718 L790 742Z"},{"type":"ellipse","color":"#101b3d","box":[819,627,845,653]},{"type":"ellipse","color":"#101b3d","box":[865,627,891,653]},{"type":"ellipse","color":"#ffc83d","box":[243,293,257,307]},{"type":"ellipse","color":"#ffc83d","box":[766,281,784,299]},{"type":"ellipse","color":"#ffc83d","box":[256,514,268,526]},{"type":"ellipse","color":"#ffc83d","box":[759,514,771,526]},{"type":"ellipse","color":"#ffc83d","box":[92,782,108,798]},{"type":"ellipse","color":"#ffc83d","box":[917,792,933,808]},{"type":"ellipse","color":"#ffc83d","box":[925,535,935,545]},{"type":"ellipse","color":"#ffc83d","box":[85,495,95,505]},{"type":"rect","color":"#ff4d6d","box":[190,820,834,936],"radius":58},{"type":"line","color":"#ffffff","width":11,"points":[[242,904],[242,852],[260,881],[278,852],[278,904]]},{"type":"line","color":"#ffffff","width":11,"points":[[298,904],[316,852],[334,904]]},{"type":"line","color":"#ffffff","width":11,"points":[[306,886],[326,886]]},{"type":"line","color":"#ffffff","width":11,"points":[[354,852],[354,904]]},{"type":"line","color":"#ffffff","width":11,"points":[[390,852],[354,882]]},{"type":"line","color":"#ffffff","width":11,"points":[[366,873],[390,904]]},{"type":"line","color":"#ffffff","width":11,"points":[[446,852],[410,852],[410,904],[446,904]]},{"type":"line","color":"#ffffff","width":11,"points":[[410,878],[437,878]]},{"type":"line","color":"#ffffff","width":11,"points":[[522,852],[540,878],[558,852]]},{"type":"line","color":"#ffffff","width":11,"points":[[540,878],[540,904]]},{"type":"line","color":"#ffffff","width":11,"points":[[614,878],[612,889],[607,898],[600,903],[592,903],[585,898],[580,889],[578,878],[580,867],[585,858],[592,853],[600,853],[607,858],[612,867],[614,878]]},{"type":"line","color":"#ffffff","width":11,"points":[[634,852],[634,886],[634,886],[634,890],[636,894],[638,897],[641,900],[644,902],[648,904],[652,904],[656,904],[660,902],[663,900],[666,897],[668,894],[670,890],[670,886],[670,852]]},{"type":"line","color":"#ffffff","width":11,"points":[[690,904],[690,852],[710,852],[710,852],[713,852],[717,853],[720,855],[722,857],[724,860],[726,863],[726,866],[726,869],[724,871],[722,874],[720,876],[717,878],[713,879],[710,879],[690,879]]},{"type":"line","color":"#ffffff","width":11,"points":[[708,879],[726,904]]},{"type":"line","color":"#ffffff","width":11,"points":[[780,860],[777,856],[773,854],[768,852],[762,852],[757,853],[752,855],[749,858],[747,862],[746,866],[747,869],[750,873],[754,876],[759,877],[764,878],[764,878],[769,879],[774,880],[778,883],[781,887],[782,890],[781,894],[779,898],[776,901],[771,903],[766,904],[760,904],[755,902],[751,900],[748,896]]}]};
 
-HOW TO SEND IT
-If you can create files, give me a downloadable file named <shape>.qrcode. If you cannot, put the complete valid JSON in ONE code block so I can copy and paste it. Never shorten it or add comments.
+    const MASTER_URL = "https://qr.2011stories.com/shapes/onboarding.txt";
+    const MASTER = "MASTER INSTRUCTIONS: how to make a .qrcode shape file\n\nYou are drawing the background picture for a QR code. The website adds the real QR code itself. NEVER draw a QR code or fake QR squares.\n\nWHAT TO REPLY WITH\nA downloadable file named shape.qrcode. If you cannot make files, reply with ONE code block of complete JSON and nothing else. No comments, never shortened.\n\nSTEPS\n1. Copy the \"qr\" line from the user's message exactly. x,y is the MIDDLE of the QR code and size is its width. If there is no line, use \"qr\":{\"x\":512,\"y\":512,\"size\":360}\n2. Layer 1: ONE big solid shape from about 60 to 960, with no holes. It must cover the whole QR square plus 20 on every side.\n3. Add 2 to 8 big details OUTSIDE the QR square. Nothing thinner than 30.\n4. Use 2 to 4 colors. No images or gradients. No text unless the user asks; if so, draw big letters with \"line\" layers.\n\nFORMAT (canvas is 1024x1024, 0,0 is top left, later layers go on top)\nTop level: \"format\":\"qrcode-shape\", \"name\", \"emoji\", \"qr\", \"layers\".\nEvery layer needs \"type\" and \"color\":\"#rrggbb\".\n\"polygon\": \"points\":[[x,y],...]\n\"ellipse\": \"box\":[left,top,right,bottom]\n\"rect\": \"box\":[left,top,right,bottom], optional \"radius\"\n\"line\": \"points\":[[x,y],...], \"width\":30\n\"path\": \"d\":\"SVG path data\" (filled)\n\nOPTIONAL: what the code opens. Only add \"content\" if the user asks for it:\na link, plain text, \"tel:...\", \"mailto:...\", or \"WIFI:T:WPA;S:name;P:password;;\"\n\nCORRECT EXAMPLE (copy the structure, not the picture)\n{\"format\":\"qrcode-shape\",\"name\":\"Shield\",\"emoji\":\"🛡\",\"qr\":{\"x\":512,\"y\":512,\"size\":360},\"layers\":[{\"type\":\"rect\",\"color\":\"#1d4e89\",\"box\":[60,60,960,960],\"radius\":220},{\"type\":\"ellipse\",\"color\":\"#ffc83d\",\"box\":[90,90,180,180]},{\"type\":\"ellipse\",\"color\":\"#ffc83d\",\"box\":[844,844,934,934]}]}\n\nCHECK BEFORE REPLYING: valid JSON, qr line copied, QR square fully painted, nothing important hidden under it.\n";
 
-FORMAT
-{"format":"qrcode-shape","name":"Star","emoji":"⭐","center":[512,512],"layers":[ ... ]}
-The canvas is 1024x1024, with 0,0 at the top left. Layers are drawn in order, later ones on top. Each has "color":"#rrggbb" and one "type":
-- "polygon": "points":[[x,y],...]
-- "ellipse": "box":[left,top,right,bottom]
-- "rect": "box":[left,top,right,bottom], "radius":number
-- "line": "points":[[x,y],...], "width":number
-- "path": "d":"SVG path data", filled
+    function buildPrompt() {
+      const [x, y] = document.getElementById("qrPlace").value.split(",").map(Number);
+      return `Make me a .qrcode shape file. First open the master prompt at this link and follow it exactly. It explains how to make the JSON:
+${MASTER_URL}
+If you cannot open links, tell me and do not guess.
 
-DESIGN RULES
-1. Layer 1 is one large SOLID silhouette that spans about 900 pixels. No rings, frames, outlines or hollow middles. Unpainted space is a hole, and the QR code cannot go there.
-2. The square at least 340x340 around "center" must be completely painted. If you want it light, paint it with a solid light color.
-3. Add only a few large details (2 to 10 layers), outside that middle square. No thin stripes, slivers or stacked borders. Nothing under 30 pixels wide.
-4. Use 2 to 4 colors that look good together, mostly one main color.
-5. Use smooth curves ("path") for rounded forms.
-6. No text, images, gradients or scripts.
-
-Before answering, picture the drawing: would someone name the shape at thumbnail size, and is the middle fully painted? If not, fix it. If my request is vague, such as "a cool professional logo", choose one simple strong idea (a shield, hexagon badge or rounded emblem) instead of a complicated one.
+Use this line: "qr":{"x":${x},"y":${y},"size":360}
 
 The shape I want: `;
+    }
+
+    function chosenContent() {
+      const type = document.getElementById("qrType").value;
+      const v = document.getElementById("qrVal").value.trim();
+      const pass = document.getElementById("qrPass").value;
+      const esc = (t) => t.replace(/([\\;,:"])/g, "\\$1");
+      if (!type || !v) return "";
+      if (type === "wifi") return `WIFI:T:${pass ? "WPA" : "nopass"};S:${esc(v)};P:${esc(pass)};;`;
+      return { phone: "tel:", email: "mailto:" }[type] ? { phone: "tel:", email: "mailto:" }[type] + v : v;
+    }
 
     const $ = (id) => document.getElementById(id);
     const STORE = "customQrShapes";
@@ -1616,6 +1636,9 @@ The shape I want: `;
       const bad = data.layers.findIndex((l) => !ok(l));
       if (bad >= 0) throw new Error("Layer " + (bad + 1) + " is invalid. Ask your AI to fix it.");
       if (!nums(data.center, 2)) data.center = [512, 512];
+      const q = data.qr;
+      if (!q || ![q.x, q.y, q.size].every(Number.isFinite) || q.size < 200) delete data.qr;
+      if (typeof data.content !== "string" || data.content.length > 1000) delete data.content;
       data.name = String(data.name || "My shape").slice(0, 30);
       return data;
     }
@@ -1657,7 +1680,7 @@ The shape I want: `;
       paint({ ctx: t });
       if (!t.getImageData(0, 0, SIZE, SIZE).data.some((v, i) => i % 4 === 3 && v > 127))
         throw new Error("This shape draws nothing on the page.");
-      SHAPES[key] = { paint, center: data.center, emoji: String(data.emoji || "✨").slice(0, 4), label: data.name, custom: true };
+      SHAPES[key] = { paint, center: data.center, emoji: String(data.emoji || "✨").slice(0, 4), label: data.name, custom: true, qr: data.qr, content: data.content };
       saved = saved.filter((s) => s.key !== key).concat({ key, data });
       return key;
     }
@@ -1679,13 +1702,17 @@ The shape I want: `;
     }
 
     function persist() {
-      try { localStorage.setItem(STORE, JSON.stringify(saved.map((s) => s.data))); } catch (e) {}
+      try { localStorage.setItem(STORE, JSON.stringify(saved.filter((s) => !s.data.example).map((s) => s.data))); } catch (e) {}
     }
 
     function loadShapeText(text) {
       $("customMsg").textContent = "";
       try {
-        const key = addShape(parseShape(text));
+        const data = parseShape(text);
+        const mine = chosenContent();
+        if (mine) data.content = mine;
+        data.example = false;
+        const key = addShape(data);
         delete qrOffsets[key];
         persist();
         selectShape(key);
@@ -1710,12 +1737,27 @@ The shape I want: `;
       $("tabBuiltin").setAttribute("aria-selected", !custom);
     }
 
-    $("aiPrompt").value = AI_PROMPT;
+    const refreshPrompt = () => { $("aiPrompt").value = buildPrompt(); };
+    refreshPrompt();
+    $("qrPlace").onchange = refreshPrompt;
+    $("qrType").onchange = () => {
+      const t = $("qrType").value;
+      $("qrValWrap").hidden = !t;
+      $("qrPassWrap").hidden = t !== "wifi";
+      $("qrValName").textContent = { link: "Link", wifi: "Wi-Fi name", text: "Text", phone: "Phone number", email: "Email address" }[t] || "";
+      $("qrVal").value = $("qrPass").value = "";
+    };
+    $("copyFull").onclick = async () => {
+      const text = MASTER + "\n" + $("aiPrompt").value.replace(/^[\s\S]*?(?=Use this line)/, "");
+      try { await navigator.clipboard.writeText(text); showToast("Copied the full instructions"); }
+      catch (e) { $("aiPrompt").value = text; $("aiPrompt").select(); showToast("Copy the selected text yourself"); }
+    };
+    $("showExample").onclick = () => selectShape("custom-shaped-qr-studio");
     $("tabCustom").onclick = () => showTab(true);
     $("tabBuiltin").onclick = () => showTab(false);
     $("copyPrompt").onclick = async () => {
       let copied = false;
-      try { await navigator.clipboard.writeText(AI_PROMPT); copied = true; }
+      try { await navigator.clipboard.writeText($("aiPrompt").value); copied = true; }
       catch (e) {
         // Fallback for browsers or previews that block the Clipboard API.
         const box = $("aiPrompt");
@@ -1736,6 +1778,7 @@ The shape I want: `;
     };
 
     window.addEventListener("DOMContentLoaded", () => {
+      addShape(EXAMPLE);
       try {
         for (const d of JSON.parse(localStorage.getItem(STORE) || "[]")) addShape(parseShape(JSON.stringify(d)));
       } catch (e) {}
