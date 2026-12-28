@@ -982,6 +982,24 @@
       }
     }
 
+
+    // Additional holiday artwork, using the same vector drawing primitives.
+    function valentineHeart(d){d.polygon([...bez([512,850],[420,760],[120,520],[150,330]),...bez([150,330],[180,80],[430,80],[512,275]),...bez([512,275],[594,80],[844,80],[874,330]),...bez([874,330],[904,520],[604,760],[512,850])],[220,35,75]);d.ellipse([300,260,390,350],[255,145,165]);}
+    function rose(d){d.line([[512,500],[512,930]],[35,125,65],38,"curve");leaf(d,[510,700],[300,570],42,[35,145,75]);leaf(d,[515,790],[735,650],42,[35,145,75]);d.ellipse([332,150,692,510],[190,20,65]);d.ellipse([382,210,642,470],[225,35,85]);d.ellipse([430,275,594,440],[245,75,115]);d.ellipse([470,330,554,414],[130,15,50]);}
+    function easterBunny(d){d.ellipse([330,360,690,820],[225,225,220]);d.ellipse([350,80,485,480],[238,205,215]);d.ellipse([540,80,675,480],[238,205,215]);d.ellipse([382,110,455,405],[245,145,170]);d.ellipse([570,110,643,405],[245,145,170]);d.ellipse([300,650,470,850],[245,245,240]);d.ellipse([555,650,725,850],[245,245,240]);d.ellipse([390,455,634,690],[250,245,235]);d.ellipse([425,500,455,530],BLACK);d.ellipse([570,500,600,530],BLACK);d.ellipse([485,555,540,600],[235,105,135]);d.arc([450,555,575,650],15,150,DARKBROWN,10);}
+    function easterEgg(d){d.ellipse([250,90,774,940],[115,185,235]);d.arc([300,250,724,780],15,165,[255,255,255],48);d.arc([300,250,724,780],195,345,[255,255,255],48);for(const [x,y] of [[420,350],[600,450],[390,610],[590,700],[500,520]])d.ellipse([x-24,y-24,x+24,y+24],[225,75,125]);}
+    function easterChick(d){d.ellipse([245,350,779,890],[250,205,45]);d.ellipse([350,120,674,480],[255,220,75]);d.ellipse([290,500,440,690],[245,175,30]);d.ellipse([584,500,734,690],[245,175,30]);d.polygon([[512,390],[430,470],[594,470]],[235,105,30]);d.ellipse([425,290,465,330],BLACK);d.ellipse([559,290,599,330],BLACK);d.line([[400,875],[370,950]],[190,105,25],24);d.line([[624,875],[654,950]],[190,105,25],24);}
+    function halloweenPumpkin(d){d.ellipse([185,280,839,870],[235,105,20]);d.ellipse([290,250,734,880],[250,135,25]);d.ellipse([410,230,614,875],[255,165,35]);d.rounded_rectangle([455,100,570,310],25,[45,115,55]);d.polygon([[330,485],[455,570],[350,620]],[35,30,35]);d.polygon([[694,485],[569,570],[674,620]],[35,30,35]);d.polygon([[370,690],[655,690],[610,790],[420,790]],[35,30,35]);}
+    function halloweenGhost(d){const pts=[...bez([512,100],[280,100],[260,350],[260,570]),[260,900],[390,805],[512,900],[640,805],[764,900],[764,570],...bez([764,570],[764,350],[744,100],[512,100])];d.polygon(pts,[235,240,245]);d.ellipse([390,390,465,500],BLACK);d.ellipse([559,390,634,500],BLACK);d.ellipse([470,570,554,660],BLACK);}
+    function halloweenBat(d){d.polygon([[512,400],[420,270],[360,430],[180,300],[230,650],[90,780],[360,735],[512,900],[664,735],[934,780],[794,650],[844,300],[664,430],[604,270]],[40,35,65]);d.ellipse([390,350,634,700],[55,45,80]);d.ellipse([445,475,480,510],[255,220,40]);d.ellipse([544,475,579,510],[255,220,40]);}
+    function thanksgivingTurkey(d){const cs=[[170,45,35],[220,95,30],[235,165,35],[125,85,45],[120,135,55]];for(let i=0;i<5;i++){const x=190+i*160,y=250-Math.abs(2-i)*35;d.ellipse([x-120,y-130,x+120,y+300],cs[i]);}d.ellipse([300,430,724,900],[125,75,40]);d.ellipse([410,250,614,510],[150,95,50]);d.polygon([[512,400],[450,500],[574,500]],[240,165,35]);d.ellipse([545,470,625,550],[185,35,35]);d.ellipse([455,345,485,375],BLACK);d.ellipse([539,345,569,375],BLACK);d.line([[430,880],[390,960]],[125,75,35],26);d.line([[590,880],[630,960]],[125,75,35],26);}
+    function thanksgivingPie(d){d.ellipse([130,150,894,915],[170,85,35]);d.ellipse([180,190,844,850],[235,155,55]);d.ellipse([245,255,779,790],[250,205,125]);d.ellipse([285,295,739,750],[225,145,55]);for(let i=0;i<8;i++){const a=rad(i*45),x=512+285*Math.cos(a),y=520+285*Math.sin(a);d.ellipse([x-35,y-35,x+35,y+35],[245,215,155]);}d.ellipse([430,440,594,604],[250,230,185]);}
+    function shamrock(d){d.ellipse([380,160,630,430],[30,145,70]);d.ellipse([160,360,490,680],[35,160,75]);d.ellipse([534,360,864,680],[35,160,75]);d.polygon([[500,560],[550,560],[650,930],[580,950]],[25,115,55]);d.ellipse([455,365,565,475],[65,190,95]);}
+    function potOfGold(d){for(const [x,y,r] of [[360,260,48],[480,220,55],[600,260,48],[430,315,48],[550,320,48]])d.ellipse([x-r,y-r,x+r,y+r],[255,210,55]);d.rounded_rectangle([250,430,774,830],95,[35,40,45]);d.ellipse([250,390,774,500],[55,60,65]);d.rectangle([300,800,724,880],[25,30,35]);}
+    function independenceFireworks(d){const centers=[[300,300],[730,350],[510,680]],cs=[[225,45,55],[35,95,190],[235,175,35]];centers.forEach(([cx,cy],idx)=>{for(let i=0;i<16;i++){const a=rad(i*22.5),len=idx===2?190:150,x1=cx+35*Math.cos(a),y1=cy+35*Math.sin(a),x2=cx+len*Math.cos(a),y2=cy+len*Math.sin(a);d.line([[x1,y1],[x2,y2]],cs[idx],22);d.ellipse([x2-13,y2-13,x2+13,y2+13],cs[idx]);}d.ellipse([cx-28,cy-28,cx+28,cy+28],[255,220,115]);});}
+    function independenceFlag(d){d.rounded_rectangle([180,140,845,880],45,WHITE);for(let i=0;i<7;i++)d.rectangle([185,190+i*94,840,237+i*94],[190,35,50]);d.rectangle([185,190,500,520],[35,65,135]);for(let row=0;row<4;row++)for(let col=0;col<4;col++){const x=220+col*68,y=220+row*68;d.ellipse([x-13,y-13,x+13,y+13],WHITE);}}
+    function newYearClock(d){d.ellipse([130,130,894,894],[35,45,75]);d.ellipse([195,195,829,829],[245,240,225]);d.ellipse([470,470,554,554],[35,45,75]);d.line([[512,512],[512,270]],[35,45,75],34);d.line([[512,512],[700,512]],[35,45,75],34);for(let i=0;i<12;i++){const a=rad(i*30-90),x=512+275*Math.cos(a),y=512+275*Math.sin(a);d.ellipse([x-13,y-13,x+13,y+13],[35,45,75]);}d.polygon([[512,40],[540,100],[512,160],[484,100]],[230,175,45]);}
+    function newYearPartyPopper(d){d.polygon([[250,820],[430,250],[760,360],[520,930]],[65,105,185]);d.ellipse([390,180,530,320],[235,55,85]);const cs=[[235,65,85],[245,180,45],[45,145,95],[70,125,210]];for(let i=0;i<26;i++){const x=180+(i*137)%680,y=100+(i*83)%330;d.ellipse([x-12,y-12,x+12,y+12],cs[i%cs.length]);}for(const [x,y] of [[180,180],[820,230],[700,110],[310,410],[850,520]]){d.line([[x-28,y],[x+28,y]],[245,175,45],12);d.line([[x,y-28],[x,y+28]],[245,175,45],12);}}
     // --- Shape Registry (Exact Centers & Order) ---
 
     const SHAPES = {
@@ -1001,14 +1019,31 @@
       candle:      { paint: candle,      center: [512, 640], emoji: "🕯️", label: "Candle" },
       mug:         { paint: mug,         center: [475, 600], emoji: "☕", label: "Cocoa Mug" },
       mitten:      { paint: mitten,      center: [510, 540], emoji: "🧤", label: "Mitten" },
-      maple:       { paint: maple,       center: [512, 565], emoji: "🍁", label: "Maple Leaf" }
+      maple: { paint: maple, center: [512,565], emoji: "🍁", label: "Maple Leaf", collection: "Autumn & Thanksgiving" },
+      valentineheart: { paint: valentineHeart, center: [512,470], emoji: "❤️", label: "Heart", collection: "Valentine's Day" },
+      rose: { paint: rose, center: [512,560], emoji: "🌹", label: "Rose", collection: "Valentine's Day" },
+      easterbunny: { paint: easterBunny, center: [512,520], emoji: "🐰", label: "Easter Bunny", collection: "Easter" },
+      easteregg: { paint: easterEgg, center: [512,515], emoji: "🥚", label: "Decorated Egg", collection: "Easter" },
+      easterchick: { paint: easterChick, center: [512,540], emoji: "🐣", label: "Chick", collection: "Easter" },
+      pumpkin: { paint: halloweenPumpkin, center: [512,570], emoji: "🎃", label: "Jack-o'-Lantern", collection: "Halloween" },
+      ghost: { paint: halloweenGhost, center: [512,520], emoji: "👻", label: "Ghost", collection: "Halloween" },
+      bat: { paint: halloweenBat, center: [512,580], emoji: "🦇", label: "Bat", collection: "Halloween" },
+      turkey: { paint: thanksgivingTurkey, center: [512,600], emoji: "🦃", label: "Turkey", collection: "Autumn & Thanksgiving" },
+      pumpkinpie: { paint: thanksgivingPie, center: [512,530], emoji: "🥧", label: "Pumpkin Pie", collection: "Autumn & Thanksgiving" },
+      shamrock: { paint: shamrock, center: [512,540], emoji: "☘️", label: "Shamrock", collection: "St. Patrick's Day" },
+      potofgold: { paint: potOfGold, center: [512,570], emoji: "🪙", label: "Pot of Gold", collection: "St. Patrick's Day" },
+      fireworks: { paint: independenceFireworks, center: [512,510], emoji: "🎆", label: "Fireworks", collection: "Independence Day" },
+      flag: { paint: independenceFlag, center: [512,510], emoji: "🇺🇸", label: "Stars & Stripes", collection: "Independence Day" },
+      midnightclock: { paint: newYearClock, center: [512,510], emoji: "🕛", label: "Midnight Clock", collection: "New Year's Eve" },
+      partypopper: { paint: newYearPartyPopper, center: [512,560], emoji: "🎉", label: "Party Popper", collection: "New Year's Eve" }
     };
-
-    const CHRISTMAS = [
-      "tree", "candycane", "santahat", "sleigh", "gift", "snowman", "ornament", "wreath",
-      "reindeer", "stocking", "bell", "star", "gingerbread", "candle",
-      "mug", "mitten"
-    ];
+    const COLLECTIONS = {
+      "Christmas":["tree","candycane","santahat","sleigh","gift","snowman","ornament","wreath","reindeer","stocking","bell","star","gingerbread","candle","mug","mitten"],
+      "Valentine's Day":["valentineheart","rose"], "Easter":["easterbunny","easteregg","easterchick"],
+      "Halloween":["pumpkin","ghost","bat"], "Autumn & Thanksgiving":["maple","turkey","pumpkinpie"],
+      "St. Patrick's Day":["shamrock","potofgold"], "Independence Day":["fireworks","flag"],
+      "New Year's Eve":["midnightclock","partypopper"]
+    };
 
     const STYLE = {};
 
