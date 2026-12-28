@@ -348,11 +348,15 @@
 
     <!-- Left Column: Shape Selector Menu -->
     <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col">
-      <div class="flex items-center justify-between mb-3">
+      <div class="flex flex-col gap-2 mb-3">
         <div>
-          <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Choose Shape (18)</h2>
-          <p class="text-xs text-slate-500">Click any shape to generate immediately</p>
+          <h2 id="shapeHeading" class="text-sm font-bold text-slate-900 uppercase tracking-wider">Choose Shape</h2>
+          <p class="text-xs text-slate-500">Choose a holiday collection, then select a design.</p>
         </div>
+        <select id="collectionDropdown" aria-label="Choose holiday collection"
+          class="w-full text-xs font-medium bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500 cursor-pointer">
+          <option value="all">All holiday collections</option>
+        </select>
         <select
           id="shapeDropdown"
           aria-label="Select Shape Dropdown"
@@ -420,7 +424,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
-          <span id="downloadAllBtnText">Download All 16 Christmas (ZIP)</span>
+          <span id="downloadAllBtnText">Download This Collection (ZIP)</span>
         </button>
       </div>
     </section>
@@ -1152,6 +1156,7 @@
     const state = {
       url: "https://www.2011stories.com",
       shape: "tree",
+      collection: "all",
       mono: false
     };
 
@@ -1165,6 +1170,8 @@
 
     const shapeGrid = document.getElementById("shapeGrid");
     const shapeDropdown = document.getElementById("shapeDropdown");
+    const collectionDropdown = document.getElementById("collectionDropdown");
+    const shapeHeading = document.getElementById("shapeHeading");
     const qrCanvas = document.getElementById("qrCanvas");
 
     const activeShapeBadge = document.getElementById("activeShapeBadge");
@@ -1210,8 +1217,19 @@
     function buildShapeMenu() {
       shapeGrid.innerHTML = "";
       shapeDropdown.innerHTML = "";
-
-      Object.entries(SHAPES).forEach(([key, def]) => {
+      collectionDropdown.innerHTML = '<option value="all">All holiday collections</option>';
+      Object.keys(COLLECTIONS).forEach((name) => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        collectionDropdown.appendChild(option);
+      });
+      collectionDropdown.value = state.collection;
+      const entries = Object.entries(SHAPES).filter(([key]) =>
+        state.collection === "all" || (COLLECTIONS[state.collection] || []).includes(key)
+      );
+      shapeHeading.textContent = "Choose Shape (" + entries.length + ")";
+      entries.forEach(([key, def]) => {
         const opt = document.createElement("option");
         opt.value = key;
         opt.textContent = `${def.emoji} ${def.label} (${key})`;
@@ -1289,41 +1307,27 @@
       showToast(`Downloaded ${state.shape}_qr.png`);
     }
 
-    async function downloadAllChristmasZip() {
-      if (typeof JSZip === "undefined") {
-        showToast("ZIP library unavailable.");
-        return;
-      }
+    async function downloadAllCollectionZip() {
+      if (typeof JSZip === "undefined") { showToast("ZIP library unavailable."); return; }
+      const keys = state.collection === "all" ? Object.keys(SHAPES) : (COLLECTIONS[state.collection] || []);
+      const slug = (state.collection === "all" ? "all-holiday-shapes" : state.collection).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
       downloadAllBtn.disabled = true;
-      downloadAllBtnText.textContent = "Generating 16 shapes...";
-
+      downloadAllBtnText.textContent = "Generating " + keys.length + " shapes...";
       await new Promise((r) => setTimeout(r, 30));
-
       try {
-        const zip = new JSZip();
-        const offscreen = document.createElement("canvas");
-        for (const s of CHRISTMAS) {
-          renderShapedQrToCanvas(s, state.url, state.mono, offscreen);
-          const dataUrl = offscreen.toDataURL("image/png");
-          const base64Data = dataUrl.split(",")[1];
-          zip.file(`${s}_qr.png`, base64Data, { base64: true });
+        const zip = new JSZip(), offscreen = document.createElement("canvas");
+        for (const key of keys) {
+          renderShapedQrToCanvas(key, state.url, state.mono, offscreen);
+          zip.file(key + "_qr.png", offscreen.toDataURL("image/png").split(",")[1], { base64: true });
         }
         const blob = await zip.generateAsync({ type: "blob" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
+        const url = URL.createObjectURL(blob), link = document.createElement("a");
         link.href = url;
-        link.download = state.mono ? "christmas_qr_codes_mono.zip" : "christmas_qr_codes.zip";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        showToast("Downloaded all 16 Christmas QR codes!");
-      } catch (err) {
-        showToast("Error creating ZIP archive.");
-      } finally {
-        downloadAllBtn.disabled = false;
-        downloadAllBtnText.textContent = "Download All 16 Christmas (ZIP)";
-      }
+        link.download = slug + (state.mono ? "_mono" : "") + "_qr_codes.zip";
+        document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+        showToast("Downloaded " + keys.length + " QR designs!");
+      } catch (err) { showToast("Error creating ZIP archive."); }
+      finally { downloadAllBtn.disabled = false; downloadAllBtnText.textContent = "Download This Collection (ZIP)"; }
     }
 
     modalUrlForm.addEventListener("submit", (e) => {
@@ -1360,7 +1364,14 @@
 
     downloadBtn.addEventListener("click", downloadCurrentPng);
     mobileDownloadBtn.addEventListener("click", downloadCurrentPng);
-    downloadAllBtn.addEventListener("click", downloadAllChristmasZip);
+    downloadAllBtn.addEventListener("click", downloadAllCollectionZip);
+    collectionDropdown.addEventListener("change", (e) => {
+      state.collection = e.target.value;
+      buildShapeMenu();
+      const visibleKeys = state.collection === "all" ? Object.keys(SHAPES) : (COLLECTIONS[state.collection] || []);
+      if (!visibleKeys.includes(state.shape)) state.shape = visibleKeys[0] || "tree";
+      regenerate();
+    });
 
     window.addEventListener("DOMContentLoaded", () => {
       buildShapeMenu();
