@@ -475,6 +475,8 @@
 
   </main>
 
+  <footer style="text-align:center;padding:16px;font-size:13px;color:#475569">Please feel free to share our website. No pressure at all.</footer>
+
   <!-- Toast Notification Banner (Replaces alert()) -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700">
     Saved!
@@ -997,6 +999,7 @@
  for(const y of [370,720])d.rectangle([150,y-13,880,y+13],WHITE);
  for(let x=230;x<850;x+=115){C(d,x,190,28,WHITE);C(d,x,885,28,[125,80,175]);}
  d.ctx.globalCompositeOperation="source-over";}
+
     function easterChick(d){
  const Y=[255,212,50];
  C(d,512,280,215,Y);d.ellipse([230,350,794,800],Y);
@@ -1141,7 +1144,7 @@ function spiky(n,x,y,R,r,c,d){const p=[];for(let i=0;i<n*2;i++){const a=rad(-90+
 
     const STYLE = {};
     let qrOffsets = {};
-    try { qrOffsets = JSON.parse(localStorage.getItem("qrOffsets")) || {}; } catch (e) {}
+    try { qrOffsets = JSON.parse(localStorage.getItem("qrOffsets2")) || {}; } catch (e) {}
 
     function buildQrMatrix(url) {
       for (let ver = 1; ver <= 40; ver++) {
@@ -1212,36 +1215,64 @@ function spiky(n,x,y,R,r,c,d){const p=[];for(let i=0;i<n*2;i++){const a=rad(-90+
       bigCtx.drawImage(artCanvas, minX, minY, artW, artH, dx, dy, artW * scale, artH * scale);
       ctx.drawImage(big, 0, 0);
 
-      // 2. Count unpainted pixels (summed-area table) to test what fits inside.
+      // 2. Count blocked pixels (summed-area table) to test what fits.
       const px = bigCtx.getImageData(0, 0, SIZE, SIZE).data;
       const W = SIZE + 1;
-      const sum = new Int32Array(W * W);
-      for (let y = 0; y < SIZE; y++) {
-        let row = 0;
-        for (let x = 0; x < SIZE; x++) {
-          if (px[(y * SIZE + x) * 4 + 3] < 128) row++;
-          sum[(y + 1) * W + x + 1] = sum[y * W + x + 1] + row;
-        }
-      }
-
-      // 3. Put a compact code fully inside the shape, as near its anchor as possible.
-      const ax = dx + (center[0] - minX) * scale, ay = dy + (center[1] - minY) * scale;
-      let cell = Math.max(2, Math.floor(250 / (n + 6)));
-      let spot = null;
-      for (; cell >= 2 && !spot; cell--) {
-        const size = (n + 6) * cell, m = size + 16;
-        let best = Infinity;
-        for (let y = 0; y + m <= SIZE; y += 4) {
-          for (let x = 0; x + m <= SIZE; x += 4) {
-            const empty = sum[(y + m) * W + x + m] - sum[y * W + x + m] - sum[(y + m) * W + x] + sum[y * W + x];
-            const dist = (x + m / 2 - ax) ** 2 + (y + m / 2 - ay) ** 2;
-            if (empty === 0 && dist < best) {
-              best = dist;
-              spot = { x: x + 8, y: y + 8, size, cell };
-            }
+      const table = (blocked) => {
+        const t = new Int32Array(W * W);
+        for (let y = 0; y < SIZE; y++) {
+          let row = 0;
+          for (let x = 0; x < SIZE; x++) {
+            if (blocked(y * SIZE + x)) row++;
+            t[(y + 1) * W + x + 1] = t[y * W + x + 1] + row;
           }
         }
+        return t;
+      };
+      const blank = (i) => px[i * 4 + 3] < 128;
+
+      // Custom shapes: a blank area enclosed by art (a hollow middle) is usable.
+      let sum, clear = null;
+      if (shapeDef.custom) {
+        const out = new Uint8Array(SIZE * SIZE), stack = [];
+        const visit = (i) => { if (!out[i] && blank(i)) { out[i] = 1; stack.push(i); } };
+        for (let k = 0; k < SIZE; k++) {
+          visit(k); visit(SIZE * (SIZE - 1) + k); visit(k * SIZE); visit(k * SIZE + SIZE - 1);
+        }
+        while (stack.length) {
+          const i = stack.pop(), x = i % SIZE;
+          if (x > 0) visit(i - 1);
+          if (x < SIZE - 1) visit(i + 1);
+          if (i >= SIZE) visit(i - SIZE);
+          if (i < SIZE * (SIZE - 1)) visit(i + SIZE);
+        }
+        sum = table((i) => out[i]);
+        // An edge is where the color changes, so avoiding edges avoids covering art.
+        const differs = (i, j) => [0, 1, 2, 3].some((c) => Math.abs(px[i * 4 + c] - px[j * 4 + c]) > 40);
+        clear = table((i) => out[i] || (i % SIZE < SIZE - 1 && differs(i, i + 1)) || (i < SIZE * (SIZE - 1) && differs(i, i + SIZE)));
+      } else {
+        sum = table(blank);
       }
+
+      // 3. Fit the code. Custom shapes get the biggest size that fits.
+      const ax = dx + (center[0] - minX) * scale, ay = dy + (center[1] - minY) * scale;
+      const fit = (t, maxSide, minCell) => {
+        for (let c = Math.max(2, Math.floor(maxSide / (n + 6))); c >= minCell; c--) {
+          const size = (n + 6) * c, m = size + 16;
+          let best = Infinity, found = null;
+          for (let y = 0; y + m <= SIZE; y += 4) {
+            for (let x = 0; x + m <= SIZE; x += 4) {
+              const hit = t[(y + m) * W + x + m] - t[y * W + x + m] - t[(y + m) * W + x] + t[y * W + x];
+              const dist = (x + m / 2 - ax) ** 2 + (y + m / 2 - ay) ** 2;
+              if (hit === 0 && dist < best) { best = dist; found = { x: x + 8, y: y + 8, size, cell: c }; }
+            }
+          }
+          if (found) return found;
+        }
+        return null;
+      };
+      let spot = shapeDef.custom ? fit(clear, 600, 6) || fit(sum, 600, 2) : fit(sum, 250, 2);
+      let cell;
       if (!spot) {
         const c = Math.max(2, Math.floor(200 / (n + 6)));
         spot = { x: Math.round(ax - (n + 6) * c / 2), y: Math.round(ay - (n + 6) * c / 2), size: (n + 6) * c, cell: c, loose: true };
@@ -1436,7 +1467,7 @@ function spiky(n,x,y,R,r,c,d){const p=[];for(let i=0;i<n*2;i++){const a=rad(-90+
     let drawQueued = false;
     function moveQr() {
       qrOffsets[state.shape] = [Number(document.getElementById("posX").value), Number(document.getElementById("posY").value)];
-      try { localStorage.setItem("qrOffsets", JSON.stringify(qrOffsets)); } catch (e) {}
+      try { localStorage.setItem("qrOffsets2", JSON.stringify(qrOffsets)); } catch (e) {}
       if (drawQueued) return;
       drawQueued = true;
       requestAnimationFrame(() => { drawQueued = false; regenerate(); });
@@ -1445,7 +1476,7 @@ function spiky(n,x,y,R,r,c,d){const p=[];for(let i=0;i<n*2;i++){const a=rad(-90+
     document.getElementById("posY").addEventListener("input", moveQr);
     document.getElementById("posReset").addEventListener("click", () => {
       delete qrOffsets[state.shape];
-      try { localStorage.setItem("qrOffsets", JSON.stringify(qrOffsets)); } catch (e) {}
+      try { localStorage.setItem("qrOffsets2", JSON.stringify(qrOffsets)); } catch (e) {}
       regenerate();
     });
 
@@ -1539,23 +1570,29 @@ function spiky(n,x,y,R,r,c,d){const p=[];for(let i=0;i<n*2;i++){const a=rad(-90+
     });
 
     // --- Custom shapes (.qrcode files are plain JSON data, never run as code) ---
-    const AI_PROMPT = `Make me a custom shape for a QR code generator. Reply with a downloadable file named <shape>.qrcode (if you can't make files, reply with only the JSON).
+    const AI_PROMPT = `You are designing the background SHAPE that a QR code sits inside. It is not a standalone logo: the website places a black and white QR code on top of the middle of your art. Success means a bold, instantly recognizable solid silhouette with the QR code resting comfortably inside it.
 
-The file is JSON:
-{"format":"qrcode-shape","name":"Star","emoji":"⭐","center":[512,560],"layers":[ ... ]}
+HOW TO SEND IT
+If you can create files, give me a downloadable file named <shape>.qrcode. If you cannot, put the complete valid JSON in ONE code block so I can copy and paste it. Never shorten it or add comments.
 
-The canvas is 1024x1024, with 0,0 at the top left. Layers are drawn in order. Each has "color":"#rrggbb" and one "type":
+FORMAT
+{"format":"qrcode-shape","name":"Star","emoji":"⭐","center":[512,512],"layers":[ ... ]}
+The canvas is 1024x1024, with 0,0 at the top left. Layers are drawn in order, later ones on top. Each has "color":"#rrggbb" and one "type":
 - "polygon": "points":[[x,y],...]
 - "ellipse": "box":[left,top,right,bottom]
 - "rect": "box":[left,top,right,bottom], "radius":number
 - "line": "points":[[x,y],...], "width":number
 - "path": "d":"SVG path data", filled
 
-Rules:
-- A QR code is placed on top, at "center". Leave a large solid filled area there, at least 320x320, with no gaps.
-- Fill most of the canvas and make the outline easy to recognize.
-- Use strong, saturated colors. White areas count as part of the shape.
-- No images, text, gradients or scripts.
+DESIGN RULES
+1. Layer 1 is one large SOLID silhouette that spans about 900 pixels. No rings, frames, outlines or hollow middles. Unpainted space is a hole, and the QR code cannot go there.
+2. The square at least 340x340 around "center" must be completely painted. If you want it light, paint it with a solid light color.
+3. Add only a few large details (2 to 10 layers), outside that middle square. No thin stripes, slivers or stacked borders. Nothing under 30 pixels wide.
+4. Use 2 to 4 colors that look good together, mostly one main color.
+5. Use smooth curves ("path") for rounded forms.
+6. No text, images, gradients or scripts.
+
+Before answering, picture the drawing: would someone name the shape at thumbnail size, and is the middle fully painted? If not, fix it. If my request is vague, such as "a cool professional logo", choose one simple strong idea (a shield, hexagon badge or rounded emblem) instead of a complicated one.
 
 The shape I want: `;
 
@@ -1649,6 +1686,7 @@ The shape I want: `;
       $("customMsg").textContent = "";
       try {
         const key = addShape(parseShape(text));
+        delete qrOffsets[key];
         persist();
         selectShape(key);
         drawCustomGrid();
