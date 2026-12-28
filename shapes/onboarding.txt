@@ -21,7 +21,7 @@ Every layer needs "type" and "color":"#rrggbb".
 "path": "d":"SVG path data" (filled)
 
 OPTIONAL: what the code opens. Only add "content" if the user asks for it:
-a link (no utm_ or ref tracking tags), plain text, "tel:...", "mailto:...", or "WIFI:T:WPA;S:name;P:password;;"
+a link, plain text, "tel:...", "mailto:...", or "WIFI:T:WPA;S:name;P:password;;"
 
 CORRECT EXAMPLE (copy the structure, not the picture)
 {"format":"qrcode-shape","name":"Shield","emoji":"🛡","qr":{"x":512,"y":512,"size":360},"layers":[{"type":"rect","color":"#1d4e89","box":[60,60,960,960],"radius":220},{"type":"ellipse","color":"#ffc83d","box":[90,90,180,180]},{"type":"ellipse","color":"#ffc83d","box":[844,844,934,934]}]}
