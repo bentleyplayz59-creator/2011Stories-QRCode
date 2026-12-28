@@ -1093,6 +1093,18 @@
       artCtx.fillStyle = "#FFFFFF";
       artCtx.fillRect(0, 0, SIZE, SIZE);
       paint(new PilDraw(artCtx));
+      if (mono) {
+        const pixels = artCtx.getImageData(0, 0, SIZE, SIZE);
+        const monoColor = MONO;
+        for (let i = 0; i < pixels.data.length; i += 4) {
+          if (pixels.data[i] < 252 || pixels.data[i + 1] < 252 || pixels.data[i + 2] < 252) {
+            pixels.data[i] = monoColor[0];
+            pixels.data[i + 1] = monoColor[1];
+            pixels.data[i + 2] = monoColor[2];
+          }
+        }
+        artCtx.putImageData(pixels, 0, 0);
+      }
 
       targetCanvas.width = SIZE;
       targetCanvas.height = SIZE;
